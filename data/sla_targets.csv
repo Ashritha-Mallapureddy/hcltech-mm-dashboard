@@ -1,0 +1,7 @@
+kpi_id,kpi_name,target_value,unit,definition
+confirmation_sla,PO confirmation SLA,95.0,%,Share of PO lines confirmed within 2 days of the PO date.
+otif,OTIF goods receipt,92.0,%,"Share of PO lines received on or before the delivery date, in full."
+gr_complete,Goods-receipt completion,96.0,%,Share of PO lines with a goods receipt.
+stockout,Stock-out rate,3.0,%,Share of storage-location stocks at or below zero. Lower is better.
+slow_mover,Slow-mover rate,18.0,%,Share of storage-location stocks with no issue in 90 days. Lower is better.
+master_complete,Material-master completeness,98.0,%,Average share of mandatory material-master fields filled.

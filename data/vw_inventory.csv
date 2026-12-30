@@ -1,0 +1,111 @@
+matnr,maktx,category,completeness_pct,werks,city,lgort,labst,stock_value,minbe,eisbe,last_issue_date,stockout_flag,below_reorder_flag,below_safety_flag,slow_mover_flag
+MAT-1001,Business laptop 14 inch,Technology,99.0,IN01,Noida,0001,54.0,4212000.0,4.0,2.0,2026-02-24,0,0,0,0
+MAT-1002,Monitor 27 inch,Technology,98.0,IN01,Noida,0001,75.0,1387500.0,8.0,4.0,2026-03-14,0,0,0,0
+MAT-1003,USB-C docking station,Technology,97.0,IN01,Noida,0001,42.0,386400.0,8.0,4.0,2026-03-10,0,0,0,0
+MAT-1004,Wireless headset,Technology,96.0,IN01,Noida,0001,27.0,91800.0,8.0,4.0,2026-03-19,0,0,0,0
+MAT-1005,Access switch 24 port,Technology,99.0,IN01,Noida,0001,39.0,1638000.0,4.0,2.0,2026-03-01,0,0,0,0
+MAT-1006,SSD 1 TB,Technology,94.0,IN01,Noida,0001,25.0,152500.0,8.0,4.0,2026-03-08,0,0,0,0
+MAT-1007,UPS 1 kVA,Technology,98.0,IN01,Noida,0001,115.0,1437500.0,4.0,2.0,2026-02-05,0,0,0,0
+MAT-1008,Memory module 16 GB,Technology,91.0,IN01,Noida,0001,51.0,142800.0,8.0,4.0,2025-12-13,0,0,0,1
+MAT-1009,Wireless keyboard,Technology,97.0,IN01,Noida,0001,33.0,52800.0,8.0,4.0,2026-03-03,0,0,0,0
+MAT-1010,Wireless mouse,Technology,95.0,IN01,Noida,0001,5.0,4500.0,8.0,4.0,2026-03-21,0,1,0,0
+MAT-1011,Laptop charger 65 W,Technology,93.0,IN01,Noida,0001,19.0,45600.0,8.0,4.0,2026-03-05,0,0,0,0
+MAT-1012,Patch panel 24 port,Technology,88.0,IN01,Noida,0001,77.0,600600.0,8.0,4.0,2026-03-15,0,0,0,0
+MAT-2001,Black toner cartridge,Business Services,98.0,IN01,Noida,0001,370.0,1554000.0,18.0,9.0,2026-03-09,0,0,0,0
+MAT-2002,"A4 copier paper, carton",Business Services,99.0,IN01,Noida,0001,74.0,107300.0,18.0,9.0,2026-03-12,0,0,0,0
+MAT-2003,RFID access badge,Business Services,96.0,IN01,Noida,0001,342.0,61560.0,18.0,9.0,2026-03-06,0,0,0,0
+MAT-2004,Cat6 patch cord 2 m,Business Services,97.0,IN01,Noida,0001,138.0,30360.0,18.0,9.0,2026-03-13,0,0,0,0
+MAT-2005,Asset label roll,Business Services,92.0,IN01,Noida,0001,97.0,63050.0,18.0,9.0,2026-03-12,0,0,0,0
+MAT-2006,Task chair,Business Services,98.0,IN01,Noida,0001,236.0,2100400.0,4.0,2.0,2026-03-08,0,0,0,0
+MAT-2007,Water filter cartridge,Business Services,90.0,IN01,Noida,0001,224.0,246400.0,18.0,9.0,2025-12-10,0,0,0,1
+MAT-2008,"Cleaning kit, floor",Business Services,95.0,IN01,Noida,0001,126.0,60480.0,18.0,9.0,2026-02-05,0,0,0,0
+MAT-2009,Visitor badge pack,Business Services,87.0,IN01,Noida,0001,2.0,640.0,18.0,9.0,2026-03-11,0,1,1,0
+MAT-2010,Whiteboard marker set,Business Services,99.0,IN01,Noida,0001,37.0,9620.0,18.0,9.0,2026-03-21,0,0,0,0
+MAT-1001,Business laptop 14 inch,Technology,99.0,IN02,Chennai,0001,27.0,2106000.0,4.0,2.0,2026-03-18,0,0,0,0
+MAT-1002,Monitor 27 inch,Technology,98.0,IN02,Chennai,0001,23.0,425500.0,8.0,4.0,2026-03-06,0,0,0,0
+MAT-1003,USB-C docking station,Technology,97.0,IN02,Chennai,0001,53.0,487600.0,8.0,4.0,2026-03-21,0,0,0,0
+MAT-1004,Wireless headset,Technology,96.0,IN02,Chennai,0001,20.0,68000.0,8.0,4.0,2026-03-20,0,0,0,0
+MAT-1005,Access switch 24 port,Technology,99.0,IN02,Chennai,0001,59.0,2478000.0,4.0,2.0,2026-03-21,0,0,0,0
+MAT-1006,SSD 1 TB,Technology,94.0,IN02,Chennai,0001,45.0,274500.0,8.0,4.0,2026-03-20,0,0,0,0
+MAT-1007,UPS 1 kVA,Technology,98.0,IN02,Chennai,0001,98.0,1225000.0,4.0,2.0,2025-12-19,0,0,0,1
+MAT-1008,Memory module 16 GB,Technology,91.0,IN02,Chennai,0001,0.0,0.0,8.0,4.0,2026-02-17,1,1,1,0
+MAT-1009,Wireless keyboard,Technology,97.0,IN02,Chennai,0001,52.0,83200.0,8.0,4.0,2026-03-18,0,0,0,0
+MAT-1010,Wireless mouse,Technology,95.0,IN02,Chennai,0001,68.0,61200.0,8.0,4.0,2026-03-02,0,0,0,0
+MAT-1011,Laptop charger 65 W,Technology,93.0,IN02,Chennai,0001,14.0,33600.0,8.0,4.0,2026-03-06,0,0,0,0
+MAT-1012,Patch panel 24 port,Technology,88.0,IN02,Chennai,0001,42.0,327600.0,8.0,4.0,2026-02-05,0,0,0,0
+MAT-2001,Black toner cartridge,Business Services,98.0,IN02,Chennai,0001,231.0,970200.0,18.0,9.0,2026-03-01,0,0,0,0
+MAT-2002,"A4 copier paper, carton",Business Services,99.0,IN02,Chennai,0001,272.0,394400.0,18.0,9.0,2026-03-15,0,0,0,0
+MAT-2003,RFID access badge,Business Services,96.0,IN02,Chennai,0001,209.0,37620.0,18.0,9.0,2026-03-17,0,0,0,0
+MAT-2004,Cat6 patch cord 2 m,Business Services,97.0,IN02,Chennai,0001,246.0,54120.0,18.0,9.0,2026-03-20,0,0,0,0
+MAT-2005,Asset label roll,Business Services,92.0,IN02,Chennai,0001,4.0,2600.0,18.0,9.0,2026-03-05,0,1,1,0
+MAT-2006,Task chair,Business Services,98.0,IN02,Chennai,0001,214.0,1904600.0,4.0,2.0,2025-12-21,0,0,0,0
+MAT-2007,Water filter cartridge,Business Services,90.0,IN02,Chennai,0001,179.0,196900.0,18.0,9.0,2026-03-10,0,0,0,0
+MAT-2008,"Cleaning kit, floor",Business Services,95.0,IN02,Chennai,0001,132.0,63360.0,18.0,9.0,2026-03-15,0,0,0,0
+MAT-2009,Visitor badge pack,Business Services,87.0,IN02,Chennai,0001,185.0,59200.0,18.0,9.0,2026-03-12,0,0,0,0
+MAT-2010,Whiteboard marker set,Business Services,99.0,IN02,Chennai,0001,54.0,14040.0,18.0,9.0,2026-03-15,0,0,0,0
+MAT-1001,Business laptop 14 inch,Technology,99.0,IN03,Bengaluru,0001,27.0,2106000.0,4.0,2.0,2026-03-13,0,0,0,0
+MAT-1002,Monitor 27 inch,Technology,98.0,IN03,Bengaluru,0001,58.0,1073000.0,8.0,4.0,2026-03-08,0,0,0,0
+MAT-1003,USB-C docking station,Technology,97.0,IN03,Bengaluru,0001,55.0,506000.0,8.0,4.0,2026-03-15,0,0,0,0
+MAT-1004,Wireless headset,Technology,96.0,IN03,Bengaluru,0001,41.0,139400.0,8.0,4.0,2026-03-11,0,0,0,0
+MAT-1005,Access switch 24 port,Technology,99.0,IN03,Bengaluru,0001,54.0,2268000.0,4.0,2.0,2026-03-18,0,0,0,0
+MAT-1006,SSD 1 TB,Technology,94.0,IN03,Bengaluru,0001,3.0,18300.0,8.0,4.0,2025-12-03,0,1,1,1
+MAT-1007,UPS 1 kVA,Technology,98.0,IN03,Bengaluru,0001,30.0,375000.0,4.0,2.0,2026-03-17,0,0,0,0
+MAT-1008,Memory module 16 GB,Technology,91.0,IN03,Bengaluru,0001,14.0,39200.0,8.0,4.0,2026-03-15,0,0,0,0
+MAT-1009,Wireless keyboard,Technology,97.0,IN03,Bengaluru,0001,53.0,84800.0,8.0,4.0,2026-03-08,0,0,0,0
+MAT-1010,Wireless mouse,Technology,95.0,IN03,Bengaluru,0001,24.0,21600.0,8.0,4.0,2026-03-18,0,0,0,0
+MAT-1011,Laptop charger 65 W,Technology,93.0,IN03,Bengaluru,0001,32.0,76800.0,8.0,4.0,2026-03-07,0,0,0,0
+MAT-1012,Patch panel 24 port,Technology,88.0,IN03,Bengaluru,0001,75.0,585000.0,8.0,4.0,2026-03-13,0,0,0,0
+MAT-2001,Black toner cartridge,Business Services,98.0,IN03,Bengaluru,0001,201.0,844200.0,18.0,9.0,2026-03-20,0,0,0,0
+MAT-2002,"A4 copier paper, carton",Business Services,99.0,IN03,Bengaluru,0001,267.0,387150.0,18.0,9.0,2026-03-06,0,0,0,0
+MAT-2003,RFID access badge,Business Services,96.0,IN03,Bengaluru,0001,201.0,36180.0,18.0,9.0,2026-03-16,0,0,0,0
+MAT-2004,Cat6 patch cord 2 m,Business Services,97.0,IN03,Bengaluru,0001,149.0,32780.0,18.0,9.0,2026-03-16,0,0,0,0
+MAT-2005,Asset label roll,Business Services,92.0,IN03,Bengaluru,0001,223.0,144950.0,18.0,9.0,2025-12-05,0,0,0,1
+MAT-2006,Task chair,Business Services,98.0,IN03,Bengaluru,0001,108.0,961200.0,4.0,2.0,2026-03-13,0,0,0,0
+MAT-2007,Water filter cartridge,Business Services,90.0,IN03,Bengaluru,0001,196.0,215600.0,18.0,9.0,2026-03-02,0,0,0,0
+MAT-2008,"Cleaning kit, floor",Business Services,95.0,IN03,Bengaluru,0001,256.0,122880.0,18.0,9.0,2026-02-21,0,0,0,0
+MAT-2009,Visitor badge pack,Business Services,87.0,IN03,Bengaluru,0001,245.0,78400.0,18.0,9.0,2026-03-10,0,0,0,0
+MAT-2010,Whiteboard marker set,Business Services,99.0,IN03,Bengaluru,0001,229.0,59540.0,18.0,9.0,2026-02-18,0,0,0,0
+MAT-1001,Business laptop 14 inch,Technology,99.0,IN04,Hyderabad,0001,47.0,3666000.0,4.0,2.0,2026-03-12,0,0,0,0
+MAT-1002,Monitor 27 inch,Technology,98.0,IN04,Hyderabad,0001,55.0,1017500.0,8.0,4.0,2026-03-05,0,0,0,0
+MAT-1003,USB-C docking station,Technology,97.0,IN04,Hyderabad,0001,82.0,754400.0,8.0,4.0,2026-03-13,0,0,0,0
+MAT-1004,Wireless headset,Technology,96.0,IN04,Hyderabad,0001,13.0,44200.0,8.0,4.0,2026-03-10,0,0,0,0
+MAT-1005,Access switch 24 port,Technology,99.0,IN04,Hyderabad,0001,13.0,546000.0,4.0,2.0,2025-12-24,0,0,0,0
+MAT-1006,SSD 1 TB,Technology,94.0,IN04,Hyderabad,0001,64.0,390400.0,8.0,4.0,2026-03-15,0,0,0,0
+MAT-1007,UPS 1 kVA,Technology,98.0,IN04,Hyderabad,0001,49.0,612500.0,4.0,2.0,2026-03-14,0,0,0,0
+MAT-1008,Memory module 16 GB,Technology,91.0,IN04,Hyderabad,0001,34.0,95200.0,8.0,4.0,2026-03-01,0,0,0,0
+MAT-1009,Wireless keyboard,Technology,97.0,IN04,Hyderabad,0001,11.0,17600.0,8.0,4.0,2026-03-06,0,0,0,0
+MAT-1010,Wireless mouse,Technology,95.0,IN04,Hyderabad,0001,55.0,49500.0,8.0,4.0,2026-03-05,0,0,0,0
+MAT-1011,Laptop charger 65 W,Technology,93.0,IN04,Hyderabad,0001,49.0,117600.0,8.0,4.0,2026-03-20,0,0,0,0
+MAT-1012,Patch panel 24 port,Technology,88.0,IN04,Hyderabad,0001,0.0,0.0,8.0,4.0,2026-03-06,1,1,1,0
+MAT-2001,Black toner cartridge,Business Services,98.0,IN04,Hyderabad,0001,102.0,428400.0,18.0,9.0,2026-03-07,0,0,0,0
+MAT-2002,"A4 copier paper, carton",Business Services,99.0,IN04,Hyderabad,0001,201.0,291450.0,18.0,9.0,2026-03-17,0,0,0,0
+MAT-2003,RFID access badge,Business Services,96.0,IN04,Hyderabad,0001,159.0,28620.0,18.0,9.0,2026-03-11,0,0,0,0
+MAT-2004,Cat6 patch cord 2 m,Business Services,97.0,IN04,Hyderabad,0001,223.0,49060.0,18.0,9.0,2025-12-22,0,0,0,0
+MAT-2005,Asset label roll,Business Services,92.0,IN04,Hyderabad,0001,168.0,109200.0,18.0,9.0,2026-03-10,0,0,0,0
+MAT-2006,Task chair,Business Services,98.0,IN04,Hyderabad,0001,222.0,1975800.0,4.0,2.0,2026-02-04,0,0,0,0
+MAT-2007,Water filter cartridge,Business Services,90.0,IN04,Hyderabad,0001,72.0,79200.0,18.0,9.0,2026-03-02,0,0,0,0
+MAT-2008,"Cleaning kit, floor",Business Services,95.0,IN04,Hyderabad,0001,125.0,60000.0,18.0,9.0,2026-02-04,0,0,0,0
+MAT-2009,Visitor badge pack,Business Services,87.0,IN04,Hyderabad,0001,96.0,30720.0,18.0,9.0,2026-03-02,0,0,0,0
+MAT-2010,Whiteboard marker set,Business Services,99.0,IN04,Hyderabad,0001,78.0,20280.0,18.0,9.0,2026-02-17,0,0,0,0
+MAT-1001,Business laptop 14 inch,Technology,99.0,IN05,Pune,0001,49.0,3822000.0,4.0,2.0,2026-03-21,0,0,0,0
+MAT-1002,Monitor 27 inch,Technology,98.0,IN05,Pune,0001,62.0,1147000.0,8.0,4.0,2026-03-06,0,0,0,0
+MAT-1003,USB-C docking station,Technology,97.0,IN05,Pune,0001,107.0,984400.0,8.0,4.0,2026-03-10,0,0,0,0
+MAT-1004,Wireless headset,Technology,96.0,IN05,Pune,0001,80.0,272000.0,8.0,4.0,2025-12-20,0,0,0,1
+MAT-1005,Access switch 24 port,Technology,99.0,IN05,Pune,0001,2.0,84000.0,4.0,2.0,2026-03-07,0,1,0,0
+MAT-1006,SSD 1 TB,Technology,94.0,IN05,Pune,0001,53.0,323300.0,8.0,4.0,2026-03-11,0,0,0,0
+MAT-1007,UPS 1 kVA,Technology,98.0,IN05,Pune,0001,61.0,762500.0,4.0,2.0,2026-03-01,0,0,0,0
+MAT-1008,Memory module 16 GB,Technology,91.0,IN05,Pune,0001,4.0,11200.0,8.0,4.0,2026-03-11,0,1,0,0
+MAT-1009,Wireless keyboard,Technology,97.0,IN05,Pune,0001,32.0,51200.0,8.0,4.0,2026-03-19,0,0,0,0
+MAT-1010,Wireless mouse,Technology,95.0,IN05,Pune,0001,117.0,105300.0,8.0,4.0,2026-03-14,0,0,0,0
+MAT-1011,Laptop charger 65 W,Technology,93.0,IN05,Pune,0001,27.0,64800.0,8.0,4.0,2026-03-18,0,0,0,0
+MAT-1012,Patch panel 24 port,Technology,88.0,IN05,Pune,0001,72.0,561600.0,8.0,4.0,2026-03-16,0,0,0,0
+MAT-2001,Black toner cartridge,Business Services,98.0,IN05,Pune,0001,78.0,327600.0,18.0,9.0,2026-03-17,0,0,0,0
+MAT-2002,"A4 copier paper, carton",Business Services,99.0,IN05,Pune,0001,221.0,320450.0,18.0,9.0,2026-03-03,0,0,0,0
+MAT-2003,RFID access badge,Business Services,96.0,IN05,Pune,0001,243.0,43740.0,18.0,9.0,2025-12-07,0,0,0,1
+MAT-2004,Cat6 patch cord 2 m,Business Services,97.0,IN05,Pune,0001,150.0,33000.0,18.0,9.0,2026-03-04,0,0,0,0
+MAT-2005,Asset label roll,Business Services,92.0,IN05,Pune,0001,208.0,135200.0,18.0,9.0,2026-03-16,0,0,0,0
+MAT-2006,Task chair,Business Services,98.0,IN05,Pune,0001,124.0,1103600.0,4.0,2.0,2026-03-17,0,0,0,0
+MAT-2007,Water filter cartridge,Business Services,90.0,IN05,Pune,0001,0.0,0.0,18.0,9.0,2026-02-05,1,1,1,0
+MAT-2008,"Cleaning kit, floor",Business Services,95.0,IN05,Pune,0001,106.0,50880.0,18.0,9.0,2026-03-10,0,0,0,0
+MAT-2009,Visitor badge pack,Business Services,87.0,IN05,Pune,0001,107.0,34240.0,18.0,9.0,2026-03-17,0,0,0,0
+MAT-2010,Whiteboard marker set,Business Services,99.0,IN05,Pune,0001,145.0,37700.0,18.0,9.0,2026-03-12,0,0,0,0

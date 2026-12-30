@@ -1,0 +1,6 @@
+werks,city,sku_locations,stock_value,stockouts,below_reorder,slow_movers,stockout_pct,slow_mover_pct,master_completeness_pct
+IN01,Noida,22,14385810.0,0,2,2,0.0,9.1,95.3
+IN02,Chennai,22,11267240.0,1,2,1,4.5,4.5,95.3
+IN03,Bengaluru,22,10175980.0,0,1,2,0.0,9.1,95.3
+IN04,Hyderabad,22,10383630.0,1,1,0,4.5,0.0,95.3
+IN05,Pune,22,10275710.0,1,3,2,4.5,9.1,95.3

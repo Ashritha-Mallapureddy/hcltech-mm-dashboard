@@ -1,0 +1,282 @@
+exception_id,year_month,werks,matnr,ebeln,lifnr,family,code,description,status
+EX-0001,2025-04,IN01,MAT-1001,4500001013,V1002,Delivery,OTIF_MISS,"PO 4500001013 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0002,2025-04,IN02,MAT-1005,4500001025,V1003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001025 does not match the goods receipt.,Open
+EX-0003,2025-04,IN02,MAT-1005,4500001025,V1003,Delivery,OTIF_MISS,"PO 4500001025 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0004,2025-04,IN02,MAT-2007,4500001028,V2004,Delivery,OTIF_MISS,"PO 4500001028 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0005,2025-04,IN02,MAT-2001,4500001039,V2002,Procurement,CONF_SLA,PO 4500001039 was not confirmed within 2 days.,Cleared
+EX-0006,2025-04,IN03,MAT-2008,4500001041,V2003,Procurement,CONF_SLA,PO 4500001041 was not confirmed within 2 days.,Cleared
+EX-0007,2025-04,IN03,MAT-2009,4500001056,V2005,Procurement,CONF_SLA,PO 4500001056 was not confirmed within 2 days.,Cleared
+EX-0008,2025-04,IN03,MAT-2009,4500001060,V2001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001060 does not match the goods receipt.,Open
+EX-0009,2025-04,IN03,MAT-2009,4500001060,V2001,Delivery,OTIF_MISS,"PO 4500001060 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0010,2025-04,IN03,MAT-2008,4500001062,V2003,Procurement,CONF_SLA,PO 4500001062 was not confirmed within 2 days.,Cleared
+EX-0011,2025-04,IN04,MAT-2004,4500001065,V2001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001065 does not match the goods receipt.,Open
+EX-0012,2025-04,IN04,MAT-2007,4500001068,V2004,Procurement,CONF_SLA,PO 4500001068 was not confirmed within 2 days.,Cleared
+EX-0013,2025-04,IN04,MAT-1010,4500001070,V1006,Delivery,OTIF_MISS,"PO 4500001070 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0014,2025-04,IN05,MAT-1006,4500001088,V1005,Procurement,CONF_SLA,PO 4500001088 was not confirmed within 2 days.,Cleared
+EX-0015,2025-04,IN05,MAT-2010,4500001089,V2003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001089 does not match the goods receipt.,Open
+EX-0016,2025-04,IN05,MAT-2003,4500001091,V2001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001091 does not match the goods receipt.,Open
+EX-0017,2025-04,IN05,MAT-1009,4500001093,V1006,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001093 does not match the goods receipt.,Open
+EX-0018,2025-04,IN05,MAT-2003,4500001094,V2005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001094 does not match the goods receipt.,Open
+EX-0019,2025-04,IN05,MAT-2003,4500001094,V2005,Delivery,OTIF_MISS,"PO 4500001094 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0020,2025-04,IN05,MAT-1002,4500001095,V1001,Delivery,OTIF_MISS,"PO 4500001095 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0021,2025-05,IN01,MAT-1008,4500001101,V1005,Delivery,OVERDUE_PO,PO 4500001101 is past 2025-05-27 with no goods receipt.,Open
+EX-0022,2025-05,IN01,MAT-2001,4500001102,V2006,Delivery,OTIF_MISS,"PO 4500001102 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0023,2025-05,IN01,MAT-2005,4500001109,V2005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001109 does not match the goods receipt.,Open
+EX-0024,2025-05,IN02,MAT-1011,4500001118,V1001,Procurement,CONF_SLA,PO 4500001118 was not confirmed within 2 days.,Cleared
+EX-0025,2025-05,IN02,MAT-1011,4500001121,V1005,Delivery,OTIF_MISS,"PO 4500001121 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0026,2025-05,IN02,MAT-1012,4500001129,V1003,Procurement,CONF_SLA,PO 4500001129 was not confirmed within 2 days.,Cleared
+EX-0027,2025-05,IN02,MAT-1002,4500001132,V1001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001132 does not match the goods receipt.,Open
+EX-0028,2025-05,IN03,MAT-1005,4500001139,V1003,Delivery,OTIF_MISS,"PO 4500001139 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0029,2025-05,IN03,MAT-2007,4500001141,V2004,Procurement,CONF_SLA,PO 4500001141 was not confirmed within 2 days.,Cleared
+EX-0030,2025-05,IN03,MAT-2009,4500001143,V2005,Procurement,CONF_SLA,PO 4500001143 was not confirmed within 2 days.,Cleared
+EX-0031,2025-05,IN03,MAT-1001,4500001146,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001146 does not match the goods receipt.,Open
+EX-0032,2025-05,IN03,MAT-1001,4500001146,V1002,Delivery,OTIF_MISS,"PO 4500001146 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0033,2025-05,IN03,MAT-2008,4500001147,V2004,Procurement,CONF_SLA,PO 4500001147 was not confirmed within 2 days.,Cleared
+EX-0034,2025-05,IN03,MAT-1011,4500001153,V1001,Delivery,OVERDUE_PO,PO 4500001153 is past 2025-05-16 with no goods receipt.,Open
+EX-0035,2025-05,IN03,MAT-1002,4500001154,V1002,Delivery,OTIF_MISS,"PO 4500001154 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0036,2025-05,IN04,MAT-1003,4500001159,V1002,Delivery,OTIF_MISS,"PO 4500001159 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0037,2025-05,IN04,MAT-2006,4500001161,V2004,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001161 does not match the goods receipt.,Open
+EX-0038,2025-05,IN04,MAT-1001,4500001162,V1001,Delivery,OTIF_MISS,"PO 4500001162 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0039,2025-05,IN04,MAT-1008,4500001164,V1005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001164 does not match the goods receipt.,Open
+EX-0040,2025-05,IN04,MAT-2005,4500001174,V2005,Delivery,OTIF_MISS,"PO 4500001174 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0041,2025-05,IN04,MAT-2003,4500001178,V2001,Delivery,OTIF_MISS,"PO 4500001178 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0042,2025-05,IN04,MAT-1009,4500001181,V1006,Delivery,OVERDUE_PO,PO 4500001181 is past 2025-05-26 with no goods receipt.,Open
+EX-0043,2025-05,IN05,MAT-1007,4500001190,V1004,Procurement,CONF_SLA,PO 4500001190 was not confirmed within 2 days.,Cleared
+EX-0044,2025-05,IN05,MAT-2003,4500001191,V2005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001191 does not match the goods receipt.,Open
+EX-0045,2025-05,IN05,MAT-2002,4500001196,V2001,Procurement,CONF_SLA,PO 4500001196 was not confirmed within 2 days.,Cleared
+EX-0046,2025-06,IN01,MAT-1008,4500001198,V1005,Delivery,OTIF_MISS,"PO 4500001198 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0047,2025-06,IN01,MAT-1007,4500001205,V1004,Procurement,CONF_SLA,PO 4500001205 was not confirmed within 2 days.,Cleared
+EX-0048,2025-06,IN01,MAT-2008,4500001212,V2004,Procurement,CONF_SLA,PO 4500001212 was not confirmed within 2 days.,Cleared
+EX-0049,2025-06,IN01,MAT-2008,4500001212,V2004,Delivery,OTIF_MISS,"PO 4500001212 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0050,2025-06,IN01,MAT-2003,4500001213,V2001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001213 does not match the goods receipt.,Open
+EX-0051,2025-06,IN01,MAT-2009,4500001214,V2005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001214 does not match the goods receipt.,Open
+EX-0052,2025-06,IN01,MAT-1012,4500001220,V1003,Delivery,OTIF_MISS,"PO 4500001220 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0053,2025-06,IN02,MAT-2008,4500001222,V2004,Delivery,OTIF_MISS,"PO 4500001222 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0054,2025-06,IN02,MAT-1012,4500001224,V1003,Procurement,CONF_SLA,PO 4500001224 was not confirmed within 2 days.,Cleared
+EX-0055,2025-06,IN02,MAT-2008,4500001234,V2003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001234 does not match the goods receipt.,Open
+EX-0056,2025-06,IN02,MAT-2010,4500001236,V2003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001236 does not match the goods receipt.,Open
+EX-0057,2025-06,IN02,MAT-2006,4500001237,V2002,Delivery,OVERDUE_PO,PO 4500001237 is past 2025-06-17 with no goods receipt.,Open
+EX-0058,2025-06,IN02,MAT-1005,4500001238,V1003,Delivery,OVERDUE_PO,PO 4500001238 is past 2025-06-16 with no goods receipt.,Open
+EX-0059,2025-06,IN02,MAT-2007,4500001241,V2004,Delivery,OTIF_MISS,"PO 4500001241 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0060,2025-06,IN02,MAT-2007,4500001244,V2004,Delivery,OTIF_MISS,"PO 4500001244 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0061,2025-06,IN03,MAT-1011,4500001254,V1001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001254 does not match the goods receipt.,Open
+EX-0062,2025-06,IN03,MAT-2003,4500001265,V2001,Delivery,OVERDUE_PO,PO 4500001265 is past 2025-06-26 with no goods receipt.,Open
+EX-0063,2025-06,IN03,MAT-2009,4500001268,V2005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001268 does not match the goods receipt.,Open
+EX-0064,2025-06,IN03,MAT-2009,4500001268,V2005,Delivery,OTIF_MISS,"PO 4500001268 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0065,2025-06,IN04,MAT-1010,4500001274,V1001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001274 does not match the goods receipt.,Open
+EX-0066,2025-06,IN04,MAT-2008,4500001280,V2004,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001280 does not match the goods receipt.,Open
+EX-0067,2025-06,IN05,MAT-1002,4500001289,V1001,Procurement,CONF_SLA,PO 4500001289 was not confirmed within 2 days.,Cleared
+EX-0068,2025-06,IN05,MAT-1002,4500001289,V1001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001289 does not match the goods receipt.,Open
+EX-0069,2025-06,IN05,MAT-2002,4500001293,V2003,Procurement,CONF_SLA,PO 4500001293 was not confirmed within 2 days.,Cleared
+EX-0070,2025-06,IN05,MAT-2002,4500001293,V2003,Delivery,OTIF_MISS,"PO 4500001293 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0071,2025-06,IN05,MAT-1002,4500001295,V1001,Delivery,OTIF_MISS,"PO 4500001295 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0072,2025-07,IN01,MAT-1008,4500001314,V1005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001314 does not match the goods receipt.,Open
+EX-0073,2025-07,IN01,MAT-1012,4500001322,V1003,Delivery,OVERDUE_PO,PO 4500001322 is past 2025-07-25 with no goods receipt.,Open
+EX-0074,2025-07,IN02,MAT-1005,4500001338,V1003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001338 does not match the goods receipt.,Open
+EX-0075,2025-07,IN03,MAT-2007,4500001355,V2004,Procurement,CONF_SLA,PO 4500001355 was not confirmed within 2 days.,Cleared
+EX-0076,2025-07,IN03,MAT-2009,4500001357,V2005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001357 does not match the goods receipt.,Open
+EX-0077,2025-07,IN03,MAT-1011,4500001360,V1005,Procurement,CONF_SLA,PO 4500001360 was not confirmed within 2 days.,Cleared
+EX-0078,2025-07,IN03,MAT-2002,4500001368,V2001,Delivery,OVERDUE_PO,PO 4500001368 is past 2025-07-31 with no goods receipt.,Open
+EX-0079,2025-07,IN03,MAT-1001,4500001369,V1001,Delivery,OTIF_MISS,"PO 4500001369 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0080,2025-07,IN04,MAT-2006,4500001380,V2002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001380 does not match the goods receipt.,Open
+EX-0081,2025-07,IN04,MAT-1006,4500001392,V1002,Delivery,OTIF_MISS,"PO 4500001392 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0082,2025-07,IN05,MAT-1011,4500001407,V1005,Delivery,OTIF_MISS,"PO 4500001407 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0083,2025-07,IN05,MAT-1012,4500001411,V1003,Procurement,CONF_SLA,PO 4500001411 was not confirmed within 2 days.,Cleared
+EX-0084,2025-07,IN05,MAT-2007,4500001412,V2004,Delivery,OTIF_MISS,"PO 4500001412 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0085,2025-07,IN05,MAT-1011,4500001416,V1005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001416 does not match the goods receipt.,Open
+EX-0086,2025-08,IN01,MAT-1004,4500001420,V1006,Delivery,OVERDUE_PO,PO 4500001420 is past 2025-08-07 with no goods receipt.,Open
+EX-0087,2025-08,IN01,MAT-1007,4500001432,V1004,Delivery,OTIF_MISS,"PO 4500001432 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0088,2025-08,IN01,MAT-2006,4500001438,V2004,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001438 does not match the goods receipt.,Open
+EX-0089,2025-08,IN02,MAT-1011,4500001439,V1005,Procurement,CONF_SLA,PO 4500001439 was not confirmed within 2 days.,Cleared
+EX-0090,2025-08,IN02,MAT-2010,4500001441,V2003,Delivery,OTIF_MISS,"PO 4500001441 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0091,2025-08,IN02,MAT-1010,4500001443,V1006,Delivery,OTIF_MISS,"PO 4500001443 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0092,2025-08,IN02,MAT-1004,4500001447,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001447 does not match the goods receipt.,Open
+EX-0093,2025-08,IN02,MAT-2010,4500001450,V2002,Procurement,CONF_SLA,PO 4500001450 was not confirmed within 2 days.,Open
+EX-0094,2025-08,IN02,MAT-2010,4500001450,V2002,Delivery,OVERDUE_PO,PO 4500001450 is past 2025-08-28 with no goods receipt.,Open
+EX-0095,2025-08,IN02,MAT-1006,4500001451,V1005,Delivery,OTIF_MISS,"PO 4500001451 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0096,2025-08,IN03,MAT-2007,4500001463,V2004,Procurement,CONF_SLA,PO 4500001463 was not confirmed within 2 days.,Cleared
+EX-0097,2025-08,IN03,MAT-1007,4500001464,V1004,Delivery,OTIF_MISS,"PO 4500001464 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0098,2025-08,IN03,MAT-2004,4500001471,V1003,Procurement,CONF_SLA,PO 4500001471 was not confirmed within 2 days.,Cleared
+EX-0099,2025-08,IN03,MAT-1002,4500001483,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001483 does not match the goods receipt.,Open
+EX-0100,2025-08,IN04,MAT-2002,4500001488,V2003,Procurement,CONF_SLA,PO 4500001488 was not confirmed within 2 days.,Cleared
+EX-0101,2025-08,IN04,MAT-1004,4500001496,V1002,Delivery,OTIF_MISS,"PO 4500001496 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0102,2025-08,IN04,MAT-2008,4500001504,V2003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001504 does not match the goods receipt.,Open
+EX-0103,2025-08,IN05,MAT-1004,4500001512,V1002,Delivery,OTIF_MISS,"PO 4500001512 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0104,2025-08,IN05,MAT-2003,4500001514,V2005,Delivery,OTIF_MISS,"PO 4500001514 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0105,2025-08,IN05,MAT-2006,4500001522,V2002,Delivery,OTIF_MISS,"PO 4500001522 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0106,2025-08,IN05,MAT-2007,4500001529,V2004,Delivery,OTIF_MISS,"PO 4500001529 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0107,2025-08,IN05,MAT-2004,4500001530,V2001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001530 does not match the goods receipt.,Open
+EX-0108,2025-09,IN01,MAT-2010,4500001536,V2003,Procurement,CONF_SLA,PO 4500001536 was not confirmed within 2 days.,Cleared
+EX-0109,2025-09,IN01,MAT-2010,4500001536,V2003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001536 does not match the goods receipt.,Open
+EX-0110,2025-09,IN02,MAT-1003,4500001555,V1006,Procurement,CONF_SLA,PO 4500001555 was not confirmed within 2 days.,Cleared
+EX-0111,2025-09,IN02,MAT-1003,4500001555,V1006,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001555 does not match the goods receipt.,Open
+EX-0112,2025-09,IN02,MAT-2006,4500001556,V2004,Delivery,OTIF_MISS,"PO 4500001556 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0113,2025-09,IN02,MAT-1007,4500001562,V1004,Procurement,CONF_SLA,PO 4500001562 was not confirmed within 2 days.,Cleared
+EX-0114,2025-09,IN02,MAT-1008,4500001564,V1005,Delivery,OTIF_MISS,"PO 4500001564 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0115,2025-09,IN02,MAT-2008,4500001567,V2003,Procurement,CONF_SLA,PO 4500001567 was not confirmed within 2 days.,Cleared
+EX-0116,2025-09,IN02,MAT-1002,4500001569,V1001,Delivery,OTIF_MISS,"PO 4500001569 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0117,2025-09,IN02,MAT-1009,4500001571,V1001,Procurement,CONF_SLA,PO 4500001571 was not confirmed within 2 days.,Cleared
+EX-0118,2025-09,IN03,MAT-1010,4500001584,V1001,Delivery,OVERDUE_PO,PO 4500001584 is past 2025-10-03 with no goods receipt.,Open
+EX-0119,2025-09,IN03,MAT-1007,4500001585,V1004,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001585 does not match the goods receipt.,Open
+EX-0120,2025-09,IN03,MAT-1011,4500001589,V1005,Delivery,OTIF_MISS,"PO 4500001589 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0121,2025-09,IN04,MAT-1012,4500001597,V1003,Procurement,CONF_SLA,PO 4500001597 was not confirmed within 2 days.,Cleared
+EX-0122,2025-09,IN04,MAT-2007,4500001600,V2004,Procurement,CONF_SLA,PO 4500001600 was not confirmed within 2 days.,Cleared
+EX-0123,2025-09,IN04,MAT-2006,4500001606,V2004,Delivery,OTIF_MISS,"PO 4500001606 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0124,2025-09,IN04,MAT-1010,4500001613,V1006,Delivery,OVERDUE_PO,PO 4500001613 is past 2025-09-23 with no goods receipt.,Open
+EX-0125,2025-09,IN05,MAT-1009,4500001619,V1001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001619 does not match the goods receipt.,Open
+EX-0126,2025-09,IN05,MAT-1002,4500001624,V1001,Procurement,CONF_SLA,PO 4500001624 was not confirmed within 2 days.,Cleared
+EX-0127,2025-09,IN05,MAT-1010,4500001626,V1006,Procurement,CONF_SLA,PO 4500001626 was not confirmed within 2 days.,Cleared
+EX-0128,2025-10,IN01,MAT-1006,4500001636,V1005,Procurement,CONF_SLA,PO 4500001636 was not confirmed within 2 days.,Cleared
+EX-0129,2025-10,IN01,MAT-1012,4500001639,V1003,Delivery,OVERDUE_PO,PO 4500001639 is past 2025-10-16 with no goods receipt.,Open
+EX-0130,2025-10,IN02,MAT-1007,4500001672,V1004,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001672 does not match the goods receipt.,Open
+EX-0131,2025-10,IN02,MAT-1003,4500001673,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001673 does not match the goods receipt.,Open
+EX-0132,2025-10,IN03,MAT-2007,4500001675,V2004,Delivery,OTIF_MISS,"PO 4500001675 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0133,2025-10,IN03,MAT-2009,4500001683,V2001,Delivery,OTIF_MISS,"PO 4500001683 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0134,2025-10,IN03,MAT-1008,4500001686,V1005,Procurement,CONF_SLA,PO 4500001686 was not confirmed within 2 days.,Cleared
+EX-0135,2025-10,IN03,MAT-1003,4500001689,V1006,Delivery,OTIF_MISS,"PO 4500001689 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0136,2025-10,IN04,MAT-2006,4500001695,V2004,Delivery,OTIF_MISS,"PO 4500001695 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0137,2025-10,IN04,MAT-2001,4500001705,V2006,Delivery,OVERDUE_PO,PO 4500001705 is past 2025-10-17 with no goods receipt.,Open
+EX-0138,2025-10,IN05,MAT-1006,4500001712,V1002,Procurement,CONF_SLA,PO 4500001712 was not confirmed within 2 days.,Cleared
+EX-0139,2025-11,IN01,MAT-2005,4500001744,V2005,Delivery,OTIF_MISS,"PO 4500001744 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0140,2025-11,IN02,MAT-2009,4500001760,V2005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001760 does not match the goods receipt.,Open
+EX-0141,2025-11,IN02,MAT-2009,4500001760,V2005,Delivery,OTIF_MISS,"PO 4500001760 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0142,2025-11,IN02,MAT-2005,4500001761,V2005,Procurement,CONF_SLA,PO 4500001761 was not confirmed within 2 days.,Cleared
+EX-0143,2025-11,IN02,MAT-1012,4500001764,V1003,Procurement,CONF_SLA,PO 4500001764 was not confirmed within 2 days.,Cleared
+EX-0144,2025-11,IN02,MAT-2004,4500001769,V2001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001769 does not match the goods receipt.,Open
+EX-0145,2025-11,IN02,MAT-1001,4500001770,V1002,Procurement,CONF_SLA,PO 4500001770 was not confirmed within 2 days.,Open
+EX-0146,2025-11,IN02,MAT-1001,4500001770,V1002,Delivery,OVERDUE_PO,PO 4500001770 is past 2025-11-27 with no goods receipt.,Open
+EX-0147,2025-11,IN02,MAT-1006,4500001772,V1005,Procurement,CONF_SLA,PO 4500001772 was not confirmed within 2 days.,Cleared
+EX-0148,2025-11,IN02,MAT-1006,4500001772,V1005,Delivery,OTIF_MISS,"PO 4500001772 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0149,2025-11,IN02,MAT-2005,4500001779,V2005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001779 does not match the goods receipt.,Open
+EX-0150,2025-11,IN03,MAT-1008,4500001790,V1005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001790 does not match the goods receipt.,Open
+EX-0151,2025-11,IN03,MAT-1006,4500001794,V1005,Procurement,CONF_SLA,PO 4500001794 was not confirmed within 2 days.,Cleared
+EX-0152,2025-11,IN04,MAT-2004,4500001804,V1003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001804 does not match the goods receipt.,Open
+EX-0153,2025-11,IN04,MAT-2002,4500001810,V2003,Procurement,CONF_SLA,PO 4500001810 was not confirmed within 2 days.,Cleared
+EX-0154,2025-11,IN04,MAT-2002,4500001810,V2003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001810 does not match the goods receipt.,Open
+EX-0155,2025-11,IN05,MAT-1002,4500001815,V1001,Delivery,OTIF_MISS,"PO 4500001815 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0156,2025-11,IN05,MAT-2007,4500001817,V2004,Procurement,CONF_SLA,PO 4500001817 was not confirmed within 2 days.,Cleared
+EX-0157,2025-12,IN01,MAT-2007,4500001838,V2004,Delivery,OTIF_MISS,"PO 4500001838 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0158,2025-12,IN01,MAT-1008,4500001839,V1005,Procurement,CONF_SLA,PO 4500001839 was not confirmed within 2 days.,Cleared
+EX-0159,2025-12,IN01,MAT-2004,4500001843,V1003,Delivery,OTIF_MISS,"PO 4500001843 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0160,2025-12,IN01,MAT-2008,4500001845,V2004,Delivery,OTIF_MISS,"PO 4500001845 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0161,2025-12,IN01,MAT-1005,4500001847,V1003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001847 does not match the goods receipt.,Open
+EX-0162,2025-12,IN01,MAT-2005,4500001852,V2005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001852 does not match the goods receipt.,Open
+EX-0163,2025-12,IN02,MAT-1003,4500001864,V1006,Delivery,OTIF_MISS,"PO 4500001864 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0164,2025-12,IN02,MAT-1001,4500001873,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001873 does not match the goods receipt.,Open
+EX-0165,2025-12,IN02,MAT-2004,4500001877,V1003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001877 does not match the goods receipt.,Open
+EX-0166,2025-12,IN02,MAT-1003,4500001878,V1002,Procurement,CONF_SLA,PO 4500001878 was not confirmed within 2 days.,Cleared
+EX-0167,2025-12,IN02,MAT-1003,4500001878,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001878 does not match the goods receipt.,Open
+EX-0168,2025-12,IN03,MAT-1003,4500001884,V1006,Procurement,CONF_SLA,PO 4500001884 was not confirmed within 2 days.,Cleared
+EX-0169,2025-12,IN03,MAT-1003,4500001884,V1006,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001884 does not match the goods receipt.,Open
+EX-0170,2025-12,IN03,MAT-2001,4500001887,V2006,Delivery,OTIF_MISS,"PO 4500001887 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0171,2025-12,IN03,MAT-2007,4500001892,V2004,Delivery,OTIF_MISS,"PO 4500001892 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0172,2025-12,IN03,MAT-1005,4500001894,V1003,Delivery,OTIF_MISS,"PO 4500001894 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0173,2025-12,IN03,MAT-1006,4500001895,V1002,Procurement,CONF_SLA,PO 4500001895 was not confirmed within 2 days.,Cleared
+EX-0174,2025-12,IN03,MAT-2010,4500001903,V2003,Procurement,CONF_SLA,PO 4500001903 was not confirmed within 2 days.,Cleared
+EX-0175,2025-12,IN03,MAT-1003,4500001906,V1006,Delivery,OTIF_MISS,"PO 4500001906 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0176,2025-12,IN04,MAT-1006,4500001919,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001919 does not match the goods receipt.,Open
+EX-0177,2025-12,IN04,MAT-2001,4500001925,V2002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001925 does not match the goods receipt.,Open
+EX-0178,2025-12,IN04,MAT-2007,4500001929,V2004,Delivery,OTIF_MISS,"PO 4500001929 missed OTIF: late receipt, short receipt, or both.",Cleared
+EX-0179,2025-12,IN04,MAT-1004,4500001933,V1006,Delivery,OVERDUE_PO,PO 4500001933 is past 2025-12-10 with no goods receipt.,Open
+EX-0180,2025-12,IN05,MAT-1007,4500001935,V1004,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001935 does not match the goods receipt.,Open
+EX-0181,2025-12,IN05,MAT-2008,4500001946,V2003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001946 does not match the goods receipt.,Open
+EX-0182,2025-12,IN05,MAT-1003,4500001948,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001948 does not match the goods receipt.,Open
+EX-0183,2026-01,IN01,MAT-2008,4500001952,V2004,Delivery,OTIF_MISS,"PO 4500001952 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0184,2026-01,IN01,MAT-1004,4500001953,V1006,Procurement,CONF_SLA,PO 4500001953 was not confirmed within 2 days.,Cleared
+EX-0185,2026-01,IN01,MAT-1004,4500001953,V1006,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001953 does not match the goods receipt.,Open
+EX-0186,2026-01,IN01,MAT-1011,4500001954,V1001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001954 does not match the goods receipt.,Open
+EX-0187,2026-01,IN01,MAT-2009,4500001960,V2001,Delivery,OTIF_MISS,"PO 4500001960 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0188,2026-01,IN01,MAT-2001,4500001962,V2002,Delivery,OVERDUE_PO,PO 4500001962 is past 2026-01-25 with no goods receipt.,Open
+EX-0189,2026-01,IN01,MAT-2008,4500001963,V2004,Delivery,OTIF_MISS,"PO 4500001963 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0190,2026-01,IN01,MAT-2003,4500001965,V2001,Delivery,OTIF_MISS,"PO 4500001965 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0191,2026-01,IN02,MAT-2007,4500001975,V2004,Procurement,CONF_SLA,PO 4500001975 was not confirmed within 2 days.,Cleared
+EX-0192,2026-01,IN02,MAT-1007,4500001987,V1004,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001987 does not match the goods receipt.,Open
+EX-0193,2026-01,IN03,MAT-1012,4500001991,V1003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500001991 does not match the goods receipt.,Open
+EX-0194,2026-01,IN03,MAT-2010,4500001999,V2003,Procurement,CONF_SLA,PO 4500001999 was not confirmed within 2 days.,Cleared
+EX-0195,2026-01,IN03,MAT-1001,4500002011,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002011 does not match the goods receipt.,Open
+EX-0196,2026-01,IN04,MAT-1003,4500002018,V1002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002018 does not match the goods receipt.,Open
+EX-0197,2026-01,IN04,MAT-1003,4500002018,V1002,Delivery,OTIF_MISS,"PO 4500002018 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0198,2026-01,IN04,MAT-2006,4500002023,V2004,Procurement,CONF_SLA,PO 4500002023 was not confirmed within 2 days.,Cleared
+EX-0199,2026-01,IN04,MAT-2007,4500002024,V2004,Delivery,OVERDUE_PO,PO 4500002024 is past 2026-01-26 with no goods receipt.,Open
+EX-0200,2026-01,IN04,MAT-2008,4500002027,V2004,Procurement,CONF_SLA,PO 4500002027 was not confirmed within 2 days.,Cleared
+EX-0201,2026-01,IN04,MAT-2008,4500002027,V2004,Delivery,OTIF_MISS,"PO 4500002027 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0202,2026-01,IN04,MAT-1008,4500002035,V1005,Delivery,OVERDUE_PO,PO 4500002035 is past 2026-01-17 with no goods receipt.,Open
+EX-0203,2026-01,IN05,MAT-2007,4500002037,V2004,Procurement,CONF_SLA,PO 4500002037 was not confirmed within 2 days.,Cleared
+EX-0204,2026-01,IN05,MAT-1008,4500002051,V1005,Delivery,OVERDUE_PO,PO 4500002051 is past 2026-01-22 with no goods receipt.,Open
+EX-0205,2026-02,IN01,MAT-2001,4500002072,V2006,Procurement,CONF_SLA,PO 4500002072 was not confirmed within 2 days.,Open
+EX-0206,2026-02,IN01,MAT-2001,4500002072,V2006,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002072 does not match the goods receipt.,Open
+EX-0207,2026-02,IN01,MAT-2001,4500002072,V2006,Delivery,OTIF_MISS,"PO 4500002072 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0208,2026-02,IN01,MAT-2003,4500002079,V2001,Procurement,CONF_SLA,PO 4500002079 was not confirmed within 2 days.,Open
+EX-0209,2026-02,IN01,MAT-1008,4500002080,V1005,Procurement,CONF_SLA,PO 4500002080 was not confirmed within 2 days.,Open
+EX-0210,2026-02,IN01,MAT-2006,4500002082,V2002,Delivery,OTIF_MISS,"PO 4500002082 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0211,2026-02,IN02,MAT-1006,4500002084,V1002,Procurement,CONF_SLA,PO 4500002084 was not confirmed within 2 days.,Open
+EX-0212,2026-02,IN02,MAT-1008,4500002086,V1005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002086 does not match the goods receipt.,Open
+EX-0213,2026-02,IN03,MAT-2007,4500002102,V2004,Delivery,OTIF_MISS,"PO 4500002102 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0214,2026-02,IN03,MAT-2002,4500002103,V2003,Delivery,OTIF_MISS,"PO 4500002103 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0215,2026-02,IN03,MAT-1012,4500002114,V1003,Delivery,OVERDUE_PO,PO 4500002114 is past 2026-03-05 with no goods receipt.,Open
+EX-0216,2026-02,IN03,MAT-2005,4500002115,V2005,Procurement,CONF_SLA,PO 4500002115 was not confirmed within 2 days.,Open
+EX-0217,2026-02,IN03,MAT-1005,4500002116,V1003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002116 does not match the goods receipt.,Open
+EX-0218,2026-02,IN03,MAT-1010,4500002120,V1001,Delivery,OTIF_MISS,"PO 4500002120 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0219,2026-02,IN03,MAT-1009,4500002121,V1006,Procurement,CONF_SLA,PO 4500002121 was not confirmed within 2 days.,Open
+EX-0220,2026-02,IN03,MAT-2007,4500002122,V2004,Delivery,OTIF_MISS,"PO 4500002122 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0221,2026-02,IN04,MAT-1006,4500002124,V1005,Procurement,CONF_SLA,PO 4500002124 was not confirmed within 2 days.,Open
+EX-0222,2026-02,IN04,MAT-1006,4500002124,V1005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002124 does not match the goods receipt.,Open
+EX-0223,2026-02,IN04,MAT-1006,4500002125,V1002,Delivery,OVERDUE_PO,PO 4500002125 is past 2026-02-10 with no goods receipt.,Open
+EX-0224,2026-02,IN04,MAT-2006,4500002129,V2002,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002129 does not match the goods receipt.,Open
+EX-0225,2026-02,IN04,MAT-1001,4500002132,V1002,Procurement,CONF_SLA,PO 4500002132 was not confirmed within 2 days.,Open
+EX-0226,2026-02,IN04,MAT-1005,4500002135,V1003,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002135 does not match the goods receipt.,Open
+EX-0227,2026-02,IN04,MAT-2007,4500002141,V2004,Delivery,OVERDUE_PO,PO 4500002141 is past 2026-02-22 with no goods receipt.,Open
+EX-0228,2026-02,IN05,MAT-1003,4500002145,V1006,Procurement,CONF_SLA,PO 4500002145 was not confirmed within 2 days.,Open
+EX-0229,2026-02,IN05,MAT-1006,4500002147,V1005,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002147 does not match the goods receipt.,Open
+EX-0230,2026-02,IN05,MAT-1012,4500002150,V1003,Procurement,CONF_SLA,PO 4500002150 was not confirmed within 2 days.,Open
+EX-0231,2026-02,IN05,MAT-2002,4500002153,V2003,Delivery,OVERDUE_PO,PO 4500002153 is past 2026-02-14 with no goods receipt.,Open
+EX-0232,2026-02,IN05,MAT-1002,4500002161,V1001,Delivery,OVERDUE_PO,PO 4500002161 is past 2026-02-27 with no goods receipt.,Open
+EX-0233,2026-02,IN05,MAT-2010,4500002163,V2003,Delivery,OTIF_MISS,"PO 4500002163 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0234,2026-03,IN01,MAT-1004,4500002165,V1006,Delivery,OTIF_MISS,"PO 4500002165 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0235,2026-03,IN01,MAT-1003,4500002168,V1006,Procurement,CONF_SLA,PO 4500002168 was not confirmed within 2 days.,Open
+EX-0236,2026-03,IN01,MAT-1003,4500002168,V1006,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002168 does not match the goods receipt.,Open
+EX-0237,2026-03,IN01,MAT-2006,4500002170,V2004,Delivery,OTIF_MISS,"PO 4500002170 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0238,2026-03,IN01,MAT-1007,4500002171,V1004,Procurement,CONF_SLA,PO 4500002171 was not confirmed within 2 days.,Open
+EX-0239,2026-03,IN01,MAT-2001,4500002172,V2006,Procurement,CONF_SLA,PO 4500002172 was not confirmed within 2 days.,Open
+EX-0240,2026-03,IN01,MAT-1002,4500002173,V1002,Procurement,CONF_SLA,PO 4500002173 was not confirmed within 2 days.,Open
+EX-0241,2026-03,IN02,MAT-2001,4500002185,V2002,Delivery,OVERDUE_PO,PO 4500002185 is past 2026-03-20 with no goods receipt.,Open
+EX-0242,2026-03,IN02,MAT-2001,4500002186,V2002,Procurement,CONF_SLA,PO 4500002186 was not confirmed within 2 days.,Open
+EX-0243,2026-03,IN02,MAT-1011,4500002191,V1001,Procurement,CONF_SLA,PO 4500002191 was not confirmed within 2 days.,Open
+EX-0244,2026-03,IN02,MAT-2003,4500002193,V2005,Procurement,CONF_SLA,PO 4500002193 was not confirmed within 2 days.,Open
+EX-0245,2026-03,IN02,MAT-1010,4500002195,V1006,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002195 does not match the goods receipt.,Open
+EX-0246,2026-03,IN03,MAT-2008,4500002198,V2004,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002198 does not match the goods receipt.,Open
+EX-0247,2026-03,IN03,MAT-2009,4500002204,V2005,Procurement,CONF_SLA,PO 4500002204 was not confirmed within 2 days.,Open
+EX-0248,2026-03,IN03,MAT-2003,4500002208,V2001,Reconciliation,GR_IR,Invoice quantity or value on PO 4500002208 does not match the goods receipt.,Open
+EX-0249,2026-03,IN03,MAT-2009,4500002209,V2005,Procurement,CONF_SLA,PO 4500002209 was not confirmed within 2 days.,Open
+EX-0250,2026-03,IN04,MAT-1002,4500002233,V1001,Delivery,OVERDUE_PO,PO 4500002233 is past 2026-03-19 with no goods receipt.,Open
+EX-0251,2026-03,IN05,MAT-1012,4500002242,V1003,Delivery,OTIF_MISS,"PO 4500002242 missed OTIF: late receipt, short receipt, or both.",Open
+EX-0252,2026-03,IN01,MAT-1008,,,Inventory,SLOW,Memory module 16 GB in Noida has had no goods issue in 90 days.,Open
+EX-0253,2026-03,IN01,MAT-1010,,,Inventory,REORDER,Wireless mouse in Noida is below the reorder point.,Open
+EX-0254,2026-03,IN01,MAT-2007,,,Inventory,SLOW,Water filter cartridge in Noida has had no goods issue in 90 days.,Open
+EX-0255,2026-03,IN01,MAT-2009,,,Inventory,REORDER,Visitor badge pack in Noida is below the reorder point.,Open
+EX-0256,2026-03,IN02,MAT-1007,,,Inventory,SLOW,UPS 1 kVA in Chennai has had no goods issue in 90 days.,Open
+EX-0257,2026-03,IN02,MAT-1008,,,Inventory,STOCKOUT,Memory module 16 GB is at zero stock in Chennai.,Open
+EX-0258,2026-03,IN02,MAT-2005,,,Inventory,REORDER,Asset label roll in Chennai is below the reorder point.,Open
+EX-0259,2026-03,IN03,MAT-1006,,,Inventory,REORDER,SSD 1 TB in Bengaluru is below the reorder point.,Open
+EX-0260,2026-03,IN03,MAT-1006,,,Inventory,SLOW,SSD 1 TB in Bengaluru has had no goods issue in 90 days.,Open
+EX-0261,2026-03,IN03,MAT-2005,,,Inventory,SLOW,Asset label roll in Bengaluru has had no goods issue in 90 days.,Open
+EX-0262,2026-03,IN04,MAT-1012,,,Inventory,STOCKOUT,Patch panel 24 port is at zero stock in Hyderabad.,Open
+EX-0263,2026-03,IN05,MAT-1004,,,Inventory,SLOW,Wireless headset in Pune has had no goods issue in 90 days.,Open
+EX-0264,2026-03,IN05,MAT-1005,,,Inventory,REORDER,Access switch 24 port in Pune is below the reorder point.,Open
+EX-0265,2026-03,IN05,MAT-1008,,,Inventory,REORDER,Memory module 16 GB in Pune is below the reorder point.,Open
+EX-0266,2026-03,IN05,MAT-2003,,,Inventory,SLOW,RFID access badge in Pune has had no goods issue in 90 days.,Open
+EX-0267,2026-03,IN05,MAT-2007,,,Inventory,STOCKOUT,Water filter cartridge is at zero stock in Pune.,Open
+EX-0268,2026-03,IN01,MAT-1003,,,Master data,MASTER,Material MAT-1003 is below the 98% completeness check. Missing: .,Open
+EX-0269,2026-03,IN01,MAT-1004,,,Master data,MASTER,Material MAT-1004 is below the 98% completeness check. Missing: GROSS_WEIGHT.,Open
+EX-0270,2026-03,IN01,MAT-1006,,,Master data,MASTER,Material MAT-1006 is below the 98% completeness check. Missing: MANUFACTURER;GROSS_WEIGHT.,Open
+EX-0271,2026-03,IN01,MAT-1008,,,Master data,MASTER,Material MAT-1008 is below the 98% completeness check. Missing: MANUFACTURER;EAN;GROSS_WEIGHT.,Open
+EX-0272,2026-03,IN01,MAT-1009,,,Master data,MASTER,Material MAT-1009 is below the 98% completeness check. Missing: .,Open
+EX-0273,2026-03,IN01,MAT-1010,,,Master data,MASTER,Material MAT-1010 is below the 98% completeness check. Missing: EAN.,Open
+EX-0274,2026-03,IN01,MAT-1011,,,Master data,MASTER,Material MAT-1011 is below the 98% completeness check. Missing: MANUFACTURER.,Open
+EX-0275,2026-03,IN01,MAT-1012,,,Master data,MASTER,Material MAT-1012 is below the 98% completeness check. Missing: MANUFACTURER;GROSS_WEIGHT;STORAGE_COND.,Open
+EX-0276,2026-03,IN01,MAT-2003,,,Master data,MASTER,Material MAT-2003 is below the 98% completeness check. Missing: EAN.,Open
+EX-0277,2026-03,IN01,MAT-2004,,,Master data,MASTER,Material MAT-2004 is below the 98% completeness check. Missing: .,Open
+EX-0278,2026-03,IN01,MAT-2005,,,Master data,MASTER,Material MAT-2005 is below the 98% completeness check. Missing: MANUFACTURER;GROSS_WEIGHT.,Open
+EX-0279,2026-03,IN01,MAT-2007,,,Master data,MASTER,Material MAT-2007 is below the 98% completeness check. Missing: MANUFACTURER;SHELF_LIFE.,Open
+EX-0280,2026-03,IN01,MAT-2008,,,Master data,MASTER,Material MAT-2008 is below the 98% completeness check. Missing: .,Open
+EX-0281,2026-03,IN01,MAT-2009,,,Master data,MASTER,Material MAT-2009 is below the 98% completeness check. Missing: EAN;GROSS_WEIGHT;STORAGE_COND.,Open

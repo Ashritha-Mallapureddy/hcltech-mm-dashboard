@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>HCLTech Supply Chain Analyst · Materials Management KPI sample</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314142B'/><rect x='6' y='16' width='5' height='10' fill='%230F5FDC'/><rect x='13.5' y='10' width='5' height='16' fill='%233C91FF'/><rect x='21' y='6' width='5' height='20' fill='%235F1EBE'/></svg>"/>
+<style>
+  :root {
+    --navy: #14142B;
+    --blue: #0F5FDC;
+    --purple: #5F1EBE;
+    --sky: #3C91FF;
+    --bg: #F3F5FA;
+    --card: #ffffff;
+    --ink: #1B1B2F;
+    --muted: #5C6178;
+    --line: #E2E6F0;
+    --good: #0E7C66;
+    --bad: #C43D4B;
+    --warn: #B86E00;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", "Helvetica Neue", sans-serif; }
+  body { min-height: 100vh; }
+  .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+  nav {
+    background: var(--navy); color: #fff; padding: 22px 14px; position: sticky; top: 0; height: 100vh;
+  }
+  .brand { padding: 0 10px 18px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 14px; }
+  .brand small { display: block; color: #9eb6e8; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
+  .brand strong { display: block; font-size: 18px; margin-top: 4px; }
+  .brand span { display: block; color: #c9d4ee; font-size: 12px; margin-top: 4px; }
+  nav button {
+    width: 100%; text-align: left; background: transparent; color: #d7def2; border: 0;
+    padding: 9px 10px; border-radius: 6px; cursor: pointer; font: inherit; margin-bottom: 2px;
+  }
+  nav button.active, nav button:hover { background: rgba(15,95,220,.35); color: #fff; }
+  main { padding: 18px 22px 40px; }
+  .banner {
+    background: #fff7e8; border: 1px solid #f0d7a4; color: #6a4b12; padding: 8px 12px;
+    border-radius: 6px; font-size: 13px; margin-bottom: 14px;
+  }
+  header.top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -.03em; }
+  .sub { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+  .slicers { display: flex; gap: 8px; flex-wrap: wrap; }
+  label.slicer { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  select { min-width: 150px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: inherit; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .kpi { background: var(--card); border-radius: 8px; padding: 12px 14px; border-top: 3px solid var(--blue); box-shadow: 0 1px 2px rgba(20,20,43,.05); }
+  .kpi .label { color: var(--muted); font-size: 12px; }
+  .kpi .value { font-size: 26px; font-weight: 650; margin-top: 4px; letter-spacing: -.03em; }
+  .kpi .hint { font-size: 12px; margin-top: 4px; }
+  .ok { color: var(--good); }
+  .miss { color: var(--bad); }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { background: var(--card); border-radius: 8px; padding: 14px; box-shadow: 0 1px 2px rgba(20,20,43,.05); }
+  .card h2 { margin: 0 0 10px; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .empty { padding: 28px 8px; color: var(--muted); text-align: center; }
+  .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; background: #eef3ff; color: var(--blue); }
+  .pill.open { background: #fdecee; color: var(--bad); }
+  .pill.cleared { background: #e7f6f2; color: var(--good); }
+  .chart { width: 100%; height: 220px; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .menu { display: none; }
+  @media (max-width: 980px) {
+    .app { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; }
+    .menu { display: inline-block; margin-bottom: 8px; }
+    nav .links { display: none; }
+    nav.open .links { display: block; }
+    .kpis, .grid, .grid.three { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav id="nav">
+    <div class="brand">
+      <small>Portfolio sample</small>
+      <strong>HCLTech MM KPIs</strong>
+      <span>Supply Chain Analyst · Apr 2025 – Mar 2026</span>
+    </div>
+    <button class="menu" id="menuBtn" type="button">Pages</button>
+    <div class="links" id="links"></div>
+  </nav>
+  <main>
+    <div class="banner" id="banner"></div>
+    <header class="top">
+      <div>
+        <h1 id="pageTitle">Overview</h1>
+        <p class="sub" id="pageSub">Live KPI view for inventory, procurement, and delivery.</p>
+      </div>
+      <div class="slicers">
+        <label class="slicer">Month<select id="month"></select></label>
+        <label class="slicer">Plant<select id="plant"></select></label>
+        <label class="slicer">Category<select id="category"></select></label>
+      </div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+<script>
+const DATA = /*__DATA__*/;
+const PAGES = [
+  ["overview", "Overview"],
+  ["inventory", "Inventory"],
+  ["procurement", "Procurement"],
+  ["delivery", "Delivery and SLA"],
+  ["mm", "Materials Management"],
+  ["exceptions", "Exceptions and MIS"],
+  ["vendors", "Vendor scorecard"],
+  ["dictionary", "KPI dictionary"]
+];
+const SUBS = {
+  overview: "Inventory, procurement, and delivery KPIs against the sample operating targets.",
+  inventory: "Stock value, stock-outs, reorder breaches, and slow movers from MARD and MARC.",
+  procurement: "Purchase orders, confirmation SLA, PR to PO cycle time, and open-order aging.",
+  delivery: "Goods-receipt OTIF, late receipts, and GR/IR mismatches.",
+  mm: "Material masters, stock, purchase orders, and movement types 101, 201, and 122.",
+  exceptions: "Exception queue and the monthly MIS pack used in the recurring review.",
+  vendors: "Confirmation SLA, OTIF, overdue lines, and GR/IR mismatches by vendor.",
+  dictionary: "Reporting definitions. A figure that disagrees with these rules is wrong."
+};
+
+const state = { page: "overview", month: "all", plant: "all", category: "all" };
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+function inr(value) {
+  return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value || 0);
+}
+function pct(value) {
+  return `${(value || 0).toFixed(1)}%`;
+}
+function num(value) {
+  return new Intl.NumberFormat("en-IN").format(value || 0);
+}
+function targetOf(id) {
+  const row = DATA.targets.find((item) => item.kpi_id === id);
+  return row ? row.target_value : null;
+}
+function plantName(werks) {
+  const row = DATA.plants.find((item) => item.werks === werks);
+  return row ? row.city : werks;
+}
+
+function filteredPo() {
+  return DATA.po_lines.filter((row) =>
+    (state.month === "all" || row.year_month === state.month) &&
+    (state.plant === "all" || row.werks === state.plant) &&
+    (state.category === "all" || row.category === state.category)
+  );
+}
+function filteredInv() {
+  return DATA.inventory.filter((row) =>
+    (state.plant === "all" || row.werks === state.plant) &&
+    (state.category === "all" || row.category === state.category)
+  );
+}
+function filteredEx() {
+  return DATA.exceptions.filter((row) => {
+    const material = DATA.materials.find((item) => item.matnr === row.matnr);
+    const category = material ? material.category : null;
+    return (state.month === "all" || row.year_month === state.month) &&
+      (state.plant === "all" || row.werks === state.plant) &&
+      (state.category === "all" || category === state.category || (!row.matnr && state.category === "all"));
+  });
+}
+function filteredMoves() {
+  return DATA.movements.filter((row) => {
+    const material = DATA.materials.find((item) => item.matnr === row.matnr);
+    return (state.month === "all" || row.year_month === state.month) &&
+      (state.plant === "all" || row.werks === state.plant) &&
+      (state.category === "all" || (material && material.category === state.category));
+  });
+}
+function filteredSnap() {
+  return DATA.snapshots.filter((row) =>
+    (state.month === "all" || row.year_month === state.month) &&
+    (state.plant === "all" || row.werks === state.plant) &&
+    (state.category === "all" || row.category === state.category)
+  );
+}
+
+function avg(rows, key) {
+  if (!rows.length) return 0;
+  return rows.reduce((sum, row) => sum + Number(row[key] || 0), 0) / rows.length;
+}
+function sum(rows, key) {
+  return rows.reduce((total, row) => total + Number(row[key] || 0), 0);
+}
+
+function kpiCard(label, value, hint, ok) {
+  const cls = ok === null ? "" : ok ? "ok" : "miss";
+  return `<article class="kpi"><div class="label">${esc(label)}</div><div class="value">${value}</div><div class="hint ${cls}">${esc(hint)}</div></article>`;
+}
+
+function lineChart(series, labels) {
+  const width = 640, height = 220, pad = 28;
+  const values = series.flatMap((item) => item.values);
+  const max = Math.max(100, ...values, 1);
+  const min = 0;
+  const x = (i) => pad + (i * (width - pad * 2)) / Math.max(labels.length - 1, 1);
+  const y = (v) => height - pad - ((v - min) / (max - min)) * (height - pad * 2);
+  const paths = series.map((item) => {
+    if (item.values.length === 1) {
+      return `<circle cx="${x(0)}" cy="${y(item.values[0])}" r="5" fill="${item.color}"/>`;
+    }
+    const d = item.values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
+    return `<path d="${d}" fill="none" stroke="${item.color}" stroke-width="2.4"/>`;
+  }).join("");
+  const ticks = labels.map((label, i) => `<text x="${x(i)}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#5C6178">${esc(label.slice(2))}</text>`).join("");
+  return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img">${paths}${ticks}</svg>
+    <div class="legend">${series.map((item) => `<span><i class="swatch" style="background:${item.color}"></i>${esc(item.name)}</span>`).join("")}</div>`;
+}
+
+function barChart(rows, color) {
+  const width = 640, height = 220, pad = 28;
+  const max = Math.max(...rows.map((row) => row.value), 1);
+  const gap = 10;
+  const barW = rows.length ? (width - pad * 2 - gap * (rows.length - 1)) / rows.length : 0;
+  const bars = rows.map((row, i) => {
+    const h = ((height - pad * 2) * row.value) / max;
+    const x = pad + i * (barW + gap);
+    const y = height - pad - h;
+    return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${color}" rx="3"/>
+      <text x="${x + barW / 2}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#5C6178">${esc(row.label)}</text>`;
+  }).join("");
+  return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img">${bars}</svg>`;
+}
+
+function donut(parts) {
+  const visible = parts.filter((part) => part.value > 0);
+  const total = visible.reduce((sumValue, part) => sumValue + part.value, 0) || 1;
+  const cx = 110, cy = 110, r = 72, ir = 44;
+  let slices;
+  if (visible.length === 1) {
+    slices = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${visible[0].color}"/><circle cx="${cx}" cy="${cy}" r="${ir}" fill="#fff"/>`;
+  } else {
+    let angle = -Math.PI / 2;
+    slices = visible.map((part) => {
+      const slice = (part.value / total) * Math.PI * 2;
+      const x1 = cx + r * Math.cos(angle), y1 = cy + r * Math.sin(angle);
+      const x2 = cx + r * Math.cos(angle + slice), y2 = cy + r * Math.sin(angle + slice);
+      const ix1 = cx + ir * Math.cos(angle + slice), iy1 = cy + ir * Math.sin(angle + slice);
+      const ix2 = cx + ir * Math.cos(angle), iy2 = cy + ir * Math.sin(angle);
+      const large = slice > Math.PI ? 1 : 0;
+      const d = `M${x1},${y1} A${r},${r} 0 ${large} 1 ${x2},${y2} L${ix1},${iy1} A${ir},${ir} 0 ${large} 0 ${ix2},${iy2} Z`;
+      angle += slice;
+      return `<path d="${d}" fill="${part.color}"/>`;
+    }).join("");
+  }
+  return `<svg class="chart" viewBox="0 0 220 220" role="img">${slices}</svg>
+    <div class="legend">${visible.map((part) => `<span><i class="swatch" style="background:${part.color}"></i>${esc(part.label)} · ${inr(part.value)}</span>`).join("")}</div>`;
+}
+
+function table(headers, rowsHtml, emptyText) {
+  if (!rowsHtml) return `<div class="empty">${esc(emptyText)}</div>`;
+  return `<table><thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
+}
+
+function monthSeries(po) {
+  const months = [...new Set(DATA.po_lines.map((row) => row.year_month))].sort();
+  return months.map((month) => {
+    const rows = po.filter((row) => row.year_month === month);
+    return {
+      month,
+      sla: rows.length ? 100 * avg(rows, "confirmation_sla_flag") : 0,
+      otif: rows.length ? 100 * avg(rows, "otif_flag") : 0,
+      value: sum(rows, "net_value")
+    };
+  });
+}
+
+function renderOverview() {
+  const po = filteredPo();
+  const inv = filteredInv();
+  if (!po.length && !inv.length) return `<div class="card empty">No rows match these slicers.</div>`;
+  const sla = 100 * avg(po, "confirmation_sla_flag");
+  const otif = 100 * avg(po, "otif_flag");
+  const gr = 100 * avg(po, "gr_flag");
+  const stockout = inv.length ? 100 * avg(inv, "stockout_flag") : 0;
+  const slow = inv.length ? 100 * avg(inv, "slow_mover_flag") : 0;
+  const master = avg(inv, "completeness_pct");
+  const series = monthSeries(state.month === "all" ? filteredPo() : DATA.po_lines.filter((row) =>
+    (state.plant === "all" || row.werks === state.plant) &&
+    (state.category === "all" || row.category === state.category)
+  ));
+  const plantBars = DATA.plants
+    .filter((plant) => state.plant === "all" || plant.werks === state.plant)
+    .map((plant) => ({
+      label: plant.city,
+      value: sum(inv.filter((row) => row.werks === plant.werks), "stock_value")
+    }));
+  const tech = sum(po.filter((row) => row.category === "Technology"), "net_value");
+  const biz = sum(po.filter((row) => row.category === "Business Services"), "net_value");
+  return `
+    <section class="kpis">
+      ${kpiCard("Stock value", inr(sum(inv, "stock_value")), `${num(inv.length)} SKU locations`, null)}
+      ${kpiCard("Confirmation SLA", pct(sla), `Target ${targetOf("confirmation_sla")}%`, sla >= targetOf("confirmation_sla"))}
+      ${kpiCard("OTIF goods receipt", pct(otif), `Target ${targetOf("otif")}%`, otif >= targetOf("otif"))}
+      ${kpiCard("GR completion", pct(gr), `Target ${targetOf("gr_complete")}%`, gr >= targetOf("gr_complete"))}
+      ${kpiCard("Stock-out rate", pct(stockout), `Target below ${targetOf("stockout")}%`, stockout <= targetOf("stockout"))}
+      ${kpiCard("Slow movers", pct(slow), `Target below ${targetOf("slow_mover")}%`, slow <= targetOf("slow_mover"))}
+      ${kpiCard("Master completeness", pct(master), `Target ${targetOf("master_complete")}%`, master >= targetOf("master_complete"))}
+      ${kpiCard("Open exceptions", num(filteredEx().filter((row) => row.status === "Open").length), "Queue for the weekly MIS", null)}
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Confirmation SLA and OTIF by month</h2>${lineChart([
+        { name: "Confirmation SLA", color: "#0F5FDC", values: series.map((row) => row.sla) },
+        { name: "OTIF", color: "#5F1EBE", values: series.map((row) => row.otif) }
+      ], series.map((row) => row.month))}</article>
+      <article class="card"><h2>PO value by category</h2>${donut([
+        { label: "Technology", value: tech, color: "#0F5FDC" },
+        { label: "Business Services", value: biz, color: "#5F1EBE" }
+      ])}</article>
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Stock value by plant</h2>${barChart(plantBars, "#3C91FF")}</article>
+      <article class="card"><h2>What this page covers</h2>
+        <p class="note">This overview is the live KPI page a supply chain analyst would keep open: inventory value, procurement confirmation, delivery OTIF, master-data completeness, and the open exception count. Use the slicers to move from the India delivery network to one plant, one month, or one buying category.</p>
+      </article>
+    </section>`;
+}
+
+function renderInventory() {
+  const inv = filteredInv();
+  if (!inv.length) return `<div class="card empty">No inventory rows match these slicers.</div>`;
+  const watch = inv.filter((row) => row.stockout_flag || row.below_reorder_flag || row.slow_mover_flag)
+    .sort((a, b) => a.labst - b.labst)
+    .slice(0, 18);
+  const snap = filteredSnap();
+  const months = [...new Set(DATA.snapshots.map((row) => row.year_month))].sort();
+  const trend = months.map((month) => sum(DATA.snapshots.filter((row) =>
+    row.year_month === month &&
+    (state.plant === "all" || row.werks === state.plant) &&
+    (state.category === "all" || row.category === state.category)
+  ), "stock_value") / 100000);
+  return `
+    <section class="kpis">
+      ${kpiCard("Stock value", inr(sum(inv, "stock_value")), "Unrestricted stock at standard sample price", null)}
+      ${kpiCard("Stock-outs", num(sum(inv, "stockout_flag")), `${pct(100 * avg(inv, "stockout_flag"))} of SKU locations`, 100 * avg(inv, "stockout_flag") <= targetOf("stockout"))}
+      ${kpiCard("Below reorder", num(sum(inv, "below_reorder_flag")), "Stock below MARC-MINBE", null)}
+      ${kpiCard("Slow movers", num(sum(inv, "slow_mover_flag")), "No goods issue in 90 days", 100 * avg(inv, "slow_mover_flag") <= targetOf("slow_mover"))}
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Stock value trend, INR lakh</h2>${lineChart([{ name: "Stock value", color: "#0F5FDC", values: trend }], months)}</article>
+      <article class="card"><h2>Plant inventory</h2>
+        ${table(["Plant", "Value", "Stock-outs", "Below reorder", "Slow"], DATA.plants.filter((plant) => state.plant === "all" || plant.werks === state.plant).map((plant) => {
+          const rows = inv.filter((row) => row.werks === plant.werks);
+          if (!rows.length) return "";
+          return `<tr><td>${esc(plant.city)}</td><td>${inr(sum(rows, "stock_value"))}</td><td>${sum(rows, "stockout_flag")}</td><td>${sum(rows, "below_reorder_flag")}</td><td>${sum(rows, "slow_mover_flag")}</td></tr>`;
+        }).join(""), "No plant rows.")}
+      </article>
+    </section>
+    <article class="card"><h2>Watch list</h2>
+      ${table(["Material", "Plant", "Stock", "Reorder", "Value", "Flag"], watch.map((row) => {
+        const flag = row.stockout_flag ? "Stock-out" : row.below_reorder_flag ? "Below reorder" : "Slow mover";
+        return `<tr><td>${esc(row.maktx)}</td><td>${esc(row.city)}</td><td>${num(row.labst)}</td><td>${num(row.minbe)}</td><td>${inr(row.stock_value)}</td><td><span class="pill">${esc(flag)}</span></td></tr>`;
+      }).join(""), "No watch-list rows for these slicers.")}
+    </article>`;
+}
+
+function renderProcurement() {
+  const po = filteredPo();
+  if (!po.length) return `<div class="card empty">No purchase-order lines match these slicers.</div>`;
+  const aging = [
+    ["0-7 days", po.filter((row) => !row.gr_flag && daysBetween(row.bedat, DATA.meta.as_of) <= 7).length],
+    ["8-14 days", po.filter((row) => !row.gr_flag && daysBetween(row.bedat, DATA.meta.as_of) > 7 && daysBetween(row.bedat, DATA.meta.as_of) <= 14).length],
+    ["15-30 days", po.filter((row) => !row.gr_flag && daysBetween(row.bedat, DATA.meta.as_of) > 14 && daysBetween(row.bedat, DATA.meta.as_of) <= 30).length],
+    ["Over 30 days", po.filter((row) => !row.gr_flag && daysBetween(row.bedat, DATA.meta.as_of) > 30).length]
+  ].map(([label, value]) => ({ label, value }));
+  const open = po.filter((row) => !row.gr_flag).slice(0, 16);
+  return `
+    <section class="kpis">
+      ${kpiCard("PO lines", num(po.length), inr(sum(po, "net_value")), null)}
+      ${kpiCard("Confirmation SLA", pct(100 * avg(po, "confirmation_sla_flag")), `Target ${targetOf("confirmation_sla")}%`, 100 * avg(po, "confirmation_sla_flag") >= targetOf("confirmation_sla"))}
+      ${kpiCard("PR to PO", `${avg(po.filter((row) => row.pr_to_po_days != null), "pr_to_po_days").toFixed(1)} days`, "Requisition date to PO date", null)}
+      ${kpiCard("Overdue open PO", num(sum(po, "overdue_open_flag")), "No GR and delivery date before 21 Mar 2026", null)}
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Open PO aging</h2>${barChart(aging, "#5F1EBE")}</article>
+      <article class="card"><h2>Buying category</h2>
+        ${table(["Category", "Lines", "Value", "SLA", "OTIF"], ["Technology", "Business Services"].map((category) => {
+          const rows = po.filter((row) => row.category === category);
+          if (!rows.length) return "";
+          return `<tr><td>${esc(category)}</td><td>${rows.length}</td><td>${inr(sum(rows, "net_value"))}</td><td>${pct(100 * avg(rows, "confirmation_sla_flag"))}</td><td>${pct(100 * avg(rows, "otif_flag"))}</td></tr>`;
+        }).join(""), "No category rows.")}
+      </article>
+    </section>
+    <article class="card"><h2>Open purchase-order lines</h2>
+      ${table(["PO", "Vendor", "Material", "Plant", "Delivery", "Value"], open.map((row) =>
+        `<tr><td>${esc(row.ebeln)}</td><td>${esc(row.vendor_name)}</td><td>${esc(row.maktx)}</td><td>${esc(row.city)}</td><td>${esc(row.eindt)}</td><td>${inr(row.net_value)}</td></tr>`
+      ).join(""), "No open PO lines in this selection.")}
+    </article>`;
+}
+
+function daysBetween(start, end) {
+  return Math.round((new Date(end) - new Date(start)) / 86400000);
+}
+
+function renderDelivery() {
+  const po = filteredPo();
+  if (!po.length) return `<div class="card empty">No delivery rows match these slicers.</div>`;
+  const late = po.filter((row) => row.days_late > 0).sort((a, b) => b.days_late - a.days_late).slice(0, 16);
+  const buckets = [
+    ["On time", po.filter((row) => row.gr_flag && row.days_late === 0).length],
+    ["1-3 days late", po.filter((row) => row.days_late >= 1 && row.days_late <= 3).length],
+    ["4-7 days late", po.filter((row) => row.days_late >= 4 && row.days_late <= 7).length],
+    ["Over 7 days", po.filter((row) => row.days_late > 7).length]
+  ].map(([label, value]) => ({ label, value }));
+  return `
+    <section class="kpis">
+      ${kpiCard("OTIF", pct(100 * avg(po, "otif_flag")), `Target ${targetOf("otif")}%`, 100 * avg(po, "otif_flag") >= targetOf("otif"))}
+      ${kpiCard("GR completion", pct(100 * avg(po, "gr_flag")), `Target ${targetOf("gr_complete")}%`, 100 * avg(po, "gr_flag") >= targetOf("gr_complete"))}
+      ${kpiCard("PO to GR", `${avg(po.filter((row) => row.po_to_gr_days != null), "po_to_gr_days").toFixed(1)} days`, "PO date to goods receipt", null)}
+      ${kpiCard("GR/IR mismatches", num(sum(po, "gr_ir_mismatch_flag")), "Invoice does not match the receipt", null)}
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Receipt timing</h2>${barChart(buckets, "#0F5FDC")}</article>
+      <article class="card"><h2>Plant OTIF</h2>
+        ${table(["Plant", "OTIF", "GR complete", "Mismatches"], DATA.plants.filter((plant) => state.plant === "all" || plant.werks === state.plant).map((plant) => {
+          const rows = po.filter((row) => row.werks === plant.werks);
+          if (!rows.length) return "";
+          return `<tr><td>${esc(plant.city)}</td><td>${pct(100 * avg(rows, "otif_flag"))}</td><td>${pct(100 * avg(rows, "gr_flag"))}</td><td>${sum(rows, "gr_ir_mismatch_flag")}</td></tr>`;
+        }).join(""), "No plant delivery rows.")}
+      </article>
+    </section>
+    <article class="card"><h2>Late goods receipts</h2>
+      ${table(["PO", "Vendor", "Plant", "Due", "Received", "Days late"], late.map((row) =>
+        `<tr><td>${esc(row.ebeln)}</td><td>${esc(row.vendor_name)}</td><td>${esc(row.city)}</td><td>${esc(row.eindt)}</td><td>${esc(row.gr_date)}</td><td>${row.days_late}</td></tr>`
+      ).join(""), "No late receipts in this selection.")}
+    </article>`;
+}
+
+function renderMm() {
+  const inv = filteredInv();
+  const moves = filteredMoves();
+  const po = filteredPo();
+  if (!inv.length && !moves.length) return `<div class="card empty">No Materials Management rows match these slicers.</div>`;
+  const incomplete = DATA.materials
+    .filter((row) => (state.category === "all" || row.category === state.category) && row.completeness_pct < 98)
+    .sort((a, b) => a.completeness_pct - b.completeness_pct);
+  const mix = ["101", "201", "122"].map((code) => ({
+    label: code,
+    value: moves.filter((row) => row.bwart === code).length
+  }));
+  return `
+    <section class="kpis">
+      ${kpiCard("Material masters", num(DATA.materials.filter((row) => state.category === "all" || row.category === state.category).length), "MARA", null)}
+      ${kpiCard("Stock records", num(inv.length), "MARD storage location 0001", null)}
+      ${kpiCard("PO lines", num(po.length), "EKKO / EKPO", null)}
+      ${kpiCard("Material documents", num(moves.length), "MSEG in the selected period", null)}
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Movement types</h2>${barChart(mix, "#3C91FF")}
+        <p class="note">101 goods receipt, 201 goods issue to cost centre, 122 return to vendor.</p>
+      </article>
+      <article class="card"><h2>Incomplete material masters</h2>
+        ${table(["Material", "Description", "Complete", "Missing fields"], incomplete.map((row) =>
+          `<tr><td>${esc(row.matnr)}</td><td>${esc(row.maktx)}</td><td>${pct(row.completeness_pct)}</td><td>${esc(row.missing_fields || "—")}</td></tr>`
+        ).join(""), "Every material in this category meets the completeness check.")}
+      </article>
+    </section>
+    <article class="card"><h2>Recent material documents</h2>
+      ${table(["Document", "Type", "Material", "Plant", "Qty", "Date", "PO"], moves.slice(0, 18).map((row) =>
+        `<tr><td>${esc(row.mblnr)}</td><td>${esc(row.bwart)}</td><td>${esc(row.matnr)}</td><td>${esc(plantName(row.werks))}</td><td>${num(row.menge)}</td><td>${esc(row.budat)}</td><td>${esc(row.ebeln || "—")}</td></tr>`
+      ).join(""), "No material documents in this selection.")}
+    </article>`;
+}
+
+function renderExceptions() {
+  const ex = filteredEx();
+  const po = filteredPo();
+  const months = [...new Set(DATA.po_lines.map((row) => row.year_month))].sort()
+    .filter((month) => state.month === "all" || month === state.month);
+  if (!ex.length && !po.length) return `<div class="card empty">No MIS rows match these slicers.</div>`;
+  const families = {};
+  ex.forEach((row) => { families[row.family] = (families[row.family] || 0) + 1; });
+  return `
+    <section class="kpis">
+      ${kpiCard("Exceptions", num(ex.length), `${num(ex.filter((row) => row.status === "Open").length)} still open`, null)}
+      ${kpiCard("Master-data issues", num(ex.filter((row) => row.family === "Master data").length), "Completeness checks", null)}
+      ${kpiCard("Reconciliation", num(ex.filter((row) => row.code === "GR_IR").length), "GR/IR mismatches", null)}
+      ${kpiCard("Overdue POs", num(ex.filter((row) => row.code === "OVERDUE_PO").length), "Delivery follow-up", null)}
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Exceptions by family</h2>${barChart(Object.entries(families).map(([label, value]) => ({ label, value })), "#C43D4B")}</article>
+      <article class="card"><h2>Monthly MIS pack</h2>
+        ${table(["Month", "PO lines", "SLA", "OTIF", "GR/IR", "PR-PO days"], months.map((month) => {
+          const rows = po.filter((row) => row.year_month === month);
+          if (!rows.length) return "";
+          return `<tr><td>${esc(month)}</td><td>${rows.length}</td><td>${pct(100 * avg(rows, "confirmation_sla_flag"))}</td><td>${pct(100 * avg(rows, "otif_flag"))}</td><td>${sum(rows, "gr_ir_mismatch_flag")}</td><td>${avg(rows, "pr_to_po_days").toFixed(1)}</td></tr>`;
+        }).join(""), "No MIS rows.")}
+      </article>
+    </section>
+    <article class="card"><h2>Exception queue</h2>
+      ${table(["ID", "Family", "Plant", "Status", "Description"], ex.slice(0, 24).map((row) =>
+        `<tr><td>${esc(row.exception_id)}</td><td>${esc(row.family)}</td><td>${esc(plantName(row.werks))}</td><td><span class="pill ${row.status === "Open" ? "open" : "cleared"}">${esc(row.status)}</span></td><td>${esc(row.description)}</td></tr>`
+      ).join(""), "No exceptions in this selection.")}
+    </article>`;
+}
+
+function renderVendors() {
+  const po = filteredPo();
+  if (!po.length) return `<div class="card empty">No vendor rows match these slicers.</div>`;
+  const vendors = DATA.vendors.map((vendor) => {
+    const rows = po.filter((row) => row.lifnr === vendor.lifnr);
+    return { vendor, rows };
+  }).filter((item) => item.rows.length)
+    .sort((a, b) => avg(a.rows, "otif_flag") - avg(b.rows, "otif_flag"));
+  return `
+    <section class="kpis">
+      ${kpiCard("Vendors in view", num(vendors.length), "Invented names for the sample", null)}
+      ${kpiCard("Best OTIF", pct(100 * Math.max(...vendors.map((item) => avg(item.rows, "otif_flag")))), vendors.slice().sort((a, b) => avg(b.rows, "otif_flag") - avg(a.rows, "otif_flag"))[0].vendor.name1, null)}
+      ${kpiCard("Lowest OTIF", pct(100 * avg(vendors[0].rows, "otif_flag")), vendors[0].vendor.name1, null)}
+      ${kpiCard("Vendor mismatches", num(sum(po, "gr_ir_mismatch_flag")), "Across the current slicers", null)}
+    </section>
+    <article class="card"><h2>OTIF by vendor</h2>${barChart(vendors.map((item) => ({ label: item.vendor.name1.split(" ")[0], value: 100 * avg(item.rows, "otif_flag") })), "#0F5FDC")}</article>
+    <article class="card" style="margin-top:10px"><h2>Vendor scorecard</h2>
+      ${table(["Vendor", "Category", "Lines", "Value", "SLA", "OTIF", "Overdue", "GR/IR"], vendors.map((item) =>
+        `<tr><td>${esc(item.vendor.name1)}</td><td>${esc(item.vendor.category)}</td><td>${item.rows.length}</td><td>${inr(sum(item.rows, "net_value"))}</td><td>${pct(100 * avg(item.rows, "confirmation_sla_flag"))}</td><td>${pct(100 * avg(item.rows, "otif_flag"))}</td><td>${sum(item.rows, "overdue_open_flag")}</td><td>${sum(item.rows, "gr_ir_mismatch_flag")}</td></tr>`
+      ).join(""), "No vendors in this selection.")}
+    </article>`;
+}
+
+function renderDictionary() {
+  return `<article class="card"><h2>KPI dictionary</h2>
+    <p class="note">Sample operating targets for this portfolio model. They are not published HCLTech SLAs. Definitions match <code>sql/002_views.sql</code>.</p>
+    ${table(["KPI", "Target", "Definition"], DATA.targets.map((row) =>
+      `<tr><td>${esc(row.kpi_name)}</td><td>${row.target_value}${esc(row.unit)}</td><td>${esc(row.definition)}</td></tr>`
+    ).join(""), "No definitions.")}
+    <p class="note">SAP objects in the sample: T001W plants, LFA1 vendors, MARA / MARC / MARD materials and stock, EBAN requisitions, EKKO / EKPO purchase orders, EKBE history, MSEG material documents. Period ${esc(DATA.meta.period)}. As of ${esc(DATA.meta.as_of)}.</p>
+  </article>`;
+}
+
+const RENDER = {
+  overview: renderOverview,
+  inventory: renderInventory,
+  procurement: renderProcurement,
+  delivery: renderDelivery,
+  mm: renderMm,
+  exceptions: renderExceptions,
+  vendors: renderVendors,
+  dictionary: renderDictionary
+};
+
+function fillSlicers() {
+  const months = [...new Set(DATA.po_lines.map((row) => row.year_month))].sort();
+  document.getElementById("month").innerHTML = `<option value="all">All months</option>` + months.map((month) => `<option value="${month}">${month}</option>`).join("");
+  document.getElementById("plant").innerHTML = `<option value="all">All plants</option>` + DATA.plants.map((plant) => `<option value="${plant.werks}">${esc(plant.city)}</option>`).join("");
+  document.getElementById("category").innerHTML = `<option value="all">All categories</option><option>Technology</option><option>Business Services</option>`;
+}
+
+function draw() {
+  document.getElementById("banner").textContent = DATA.meta.disclaimer;
+  document.getElementById("pageTitle").textContent = PAGES.find((item) => item[0] === state.page)[1];
+  document.getElementById("pageSub").textContent = SUBS[state.page];
+  document.getElementById("links").innerHTML = PAGES.map(([id, label]) =>
+    `<button type="button" data-page="${id}" class="${state.page === id ? "active" : ""}">${esc(label)}</button>`
+  ).join("");
+  document.getElementById("view").innerHTML = RENDER[state.page]();
+}
+
+document.getElementById("links").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-page]");
+  if (!button) return;
+  state.page = button.dataset.page;
+  document.getElementById("nav").classList.remove("open");
+  draw();
+});
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("nav").classList.toggle("open");
+});
+["month", "plant", "category"].forEach((id) => {
+  document.getElementById(id).addEventListener("change", (event) => {
+    state[id] = event.target.value;
+    draw();
+  });
+});
+
+fillSlicers();
+draw();
+</script>
+</body>
+</html>

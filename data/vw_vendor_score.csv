@@ -1,0 +1,13 @@
+lifnr,vendor_name,vendor_category,po_lines,po_value,confirmation_sla_pct,otif_pct,overdue_open_lines,gr_ir_mismatches
+V1001,Northline Devices,Technology,154,18836072.35,96.8,90.9,4,6
+V1002,Meridian IT Supply,Technology,146,23998656.93,95.2,91.8,2,10
+V1003,Bluepeak Networks,Technology,138,18730977.81,94.9,89.9,4,8
+V1004,Helios Power Systems,Technology,61,6055756.65,93.4,96.7,0,4
+V1005,Veda Components,Technology,104,2427433.95,90.4,85.6,3,7
+V1006,Kite Device Care,Technology,117,3323438.25,94.0,88.0,4,6
+V2001,Apex Campus Stores,Business Services,118,1341072.88,98.3,90.7,2,7
+V2002,Cedar Office Systems,Business Services,83,8486864.1,96.4,91.6,4,3
+V2003,Ridgeway Consumables,Business Services,78,1558689.63,88.5,92.3,1,7
+V2004,Saffron Facilities,Business Services,110,7872710.33,89.1,77.3,2,4
+V2005,Orion Workplace,Business Services,116,1154598.31,94.0,88.8,0,9
+V2006,Pinnacle Print,Business Services,26,2590886.94,92.3,84.6,1,1

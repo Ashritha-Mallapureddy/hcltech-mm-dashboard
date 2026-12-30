@@ -1,0 +1,23 @@
+matnr,maktx,mtart,matkl,meins,category,completeness_pct,missing_fields
+MAT-1001,Business laptop 14 inch,HAWA,IT-HW,EA,Technology,99.0,
+MAT-1002,Monitor 27 inch,HAWA,IT-HW,EA,Technology,98.0,
+MAT-1003,USB-C docking station,HAWA,IT-HW,EA,Technology,97.0,
+MAT-1004,Wireless headset,HAWA,IT-HW,EA,Technology,96.0,GROSS_WEIGHT
+MAT-1005,Access switch 24 port,HAWA,IT-NW,EA,Technology,99.0,
+MAT-1006,SSD 1 TB,HAWA,IT-HW,EA,Technology,94.0,MANUFACTURER;GROSS_WEIGHT
+MAT-1007,UPS 1 kVA,HAWA,IT-PW,EA,Technology,98.0,
+MAT-1008,Memory module 16 GB,HAWA,IT-HW,EA,Technology,91.0,MANUFACTURER;EAN;GROSS_WEIGHT
+MAT-1009,Wireless keyboard,HAWA,IT-HW,EA,Technology,97.0,
+MAT-1010,Wireless mouse,HAWA,IT-HW,EA,Technology,95.0,EAN
+MAT-1011,Laptop charger 65 W,HAWA,IT-HW,EA,Technology,93.0,MANUFACTURER
+MAT-1012,Patch panel 24 port,HAWA,IT-NW,EA,Technology,88.0,MANUFACTURER;GROSS_WEIGHT;STORAGE_COND
+MAT-2001,Black toner cartridge,HIBE,BS-PR,EA,Business Services,98.0,
+MAT-2002,"A4 copier paper, carton",HIBE,BS-PR,CAR,Business Services,99.0,
+MAT-2003,RFID access badge,HIBE,BS-SC,EA,Business Services,96.0,EAN
+MAT-2004,Cat6 patch cord 2 m,HIBE,BS-NW,EA,Business Services,97.0,
+MAT-2005,Asset label roll,HIBE,BS-SC,EA,Business Services,92.0,MANUFACTURER;GROSS_WEIGHT
+MAT-2006,Task chair,HAWA,BS-FC,EA,Business Services,98.0,
+MAT-2007,Water filter cartridge,HIBE,BS-FC,EA,Business Services,90.0,MANUFACTURER;SHELF_LIFE
+MAT-2008,"Cleaning kit, floor",HIBE,BS-FC,EA,Business Services,95.0,
+MAT-2009,Visitor badge pack,HIBE,BS-SC,PK,Business Services,87.0,EAN;GROSS_WEIGHT;STORAGE_COND
+MAT-2010,Whiteboard marker set,HIBE,BS-OF,PK,Business Services,99.0,
