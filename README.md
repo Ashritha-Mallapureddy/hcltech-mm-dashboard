@@ -32,6 +32,8 @@ Pages:
 - Materials Management
 - Exceptions and MIS
 - Vendor scorecard
+- Bivariate analysis
+- Multivariate analysis
 - KPI dictionary
 
 Slicers cover month, plant, and buying category.

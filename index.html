@@ -36,7 +36,7 @@
     padding: 9px 10px; border-radius: 6px; cursor: pointer; font: inherit; margin-bottom: 2px;
   }
   nav button.active, nav button:hover { background: rgba(15,95,220,.35); color: #fff; }
-  main { padding: 18px 22px 40px; }
+  main { padding: 18px 22px 40px; min-width: 0; }
   .banner {
     background: #fff7e8; border: 1px solid #f0d7a4; color: #6a4b12; padding: 8px 12px;
     border-radius: 6px; font-size: 13px; margin-bottom: 14px;
@@ -56,7 +56,7 @@
   .miss { color: var(--bad); }
   .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 12px; }
   .grid.three { grid-template-columns: 1fr 1fr 1fr; }
-  .card { background: var(--card); border-radius: 8px; padding: 14px; box-shadow: 0 1px 2px rgba(20,20,43,.05); }
+  .card { background: var(--card); border-radius: 8px; padding: 14px; box-shadow: 0 1px 2px rgba(20,20,43,.05); min-width: 0; }
   .card h2 { margin: 0 0 10px; font-size: 15px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -70,6 +70,20 @@
   .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
   .note { color: var(--muted); font-size: 13px; }
   .menu { display: none; }
+  .chart.tall { height: 300px; }
+  .heat-wrap { overflow-x: auto; max-width: 100%; }
+  table.heat { border-collapse: separate; border-spacing: 4px; }
+  table.heat th, table.heat td { border: 0; padding: 0; text-align: center; }
+  table.heat .rowlab { text-align: left; color: var(--muted); font-size: 12px; padding: 0 8px 0 0; white-space: nowrap; }
+  table.heat .cell {
+    display: flex; align-items: center; justify-content: center;
+    min-width: 58px; height: 34px; border-radius: 4px; font-size: 11px; font-weight: 650;
+  }
+  .mini-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .mini { background: #f7f9fd; border-radius: 6px; padding: 8px; }
+  .mini strong { display: block; font-size: 12px; margin-bottom: 2px; }
+  .mini span { color: var(--muted); font-size: 11px; }
+  .mini svg { width: 100%; height: 88px; display: block; margin-top: 4px; }
   @media (max-width: 980px) {
     .app { grid-template-columns: 1fr; }
     nav { position: static; height: auto; }
@@ -77,6 +91,10 @@
     nav .links { display: none; }
     nav.open .links { display: block; }
     .kpis, .grid, .grid.three { grid-template-columns: 1fr; }
+    .mini-grid { grid-template-columns: 1fr 1fr; }
+    .slicers { width: 100%; }
+    label.slicer { flex: 1 1 140px; min-width: 0; }
+    select { min-width: 0; width: 100%; }
   }
 </style>
 </head>
@@ -117,6 +135,8 @@ const PAGES = [
   ["mm", "Materials Management"],
   ["exceptions", "Exceptions and MIS"],
   ["vendors", "Vendor scorecard"],
+  ["bivariate", "Bivariate analysis"],
+  ["multivariate", "Multivariate analysis"],
   ["dictionary", "KPI dictionary"]
 ];
 const SUBS = {
@@ -127,6 +147,8 @@ const SUBS = {
   mm: "Material masters, stock, purchase orders, and movement types 101, 201, and 122.",
   exceptions: "Exception queue and the monthly MIS pack used in the recurring review.",
   vendors: "Confirmation SLA, OTIF, overdue lines, and GR/IR mismatches by vendor.",
+  bivariate: "Two measures at a time: value against lead time, cycle time against receipt time, and plant comparisons.",
+  multivariate: "Several measures together: correlation, plant scorecards, exception mix, and vendor position.",
   dictionary: "Reporting definitions. A figure that disagrees with these rules is wrong."
 };
 
@@ -535,6 +557,418 @@ function renderVendors() {
     </article>`;
 }
 
+function pearson(rows, xKey, yKey) {
+  const xs = [];
+  const ys = [];
+  rows.forEach((row) => {
+    const x = Number(row[xKey]);
+    const y = Number(row[yKey]);
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      xs.push(x);
+      ys.push(y);
+    }
+  });
+  const n = xs.length;
+  if (n < 3) return null;
+  const mx = xs.reduce((total, value) => total + value, 0) / n;
+  const my = ys.reduce((total, value) => total + value, 0) / n;
+  let num = 0;
+  let dx = 0;
+  let dy = 0;
+  for (let i = 0; i < n; i += 1) {
+    const a = xs[i] - mx;
+    const b = ys[i] - my;
+    num += a * b;
+    dx += a * a;
+    dy += b * b;
+  }
+  if (!dx || !dy) return 0;
+  return num / Math.sqrt(dx * dy);
+}
+
+function corrText(value) {
+  if (value === null) return "Not enough rows";
+  const strength = Math.abs(value) >= 0.5 ? "strong" : Math.abs(value) >= 0.3 ? "moderate" : "weak";
+  const direction = value > 0.05 ? "positive" : value < -0.05 ? "negative" : "flat";
+  return `${value.toFixed(2)} · ${strength} ${direction}`;
+}
+
+function fitLine(points) {
+  const n = points.length;
+  if (n < 2) return null;
+  const mx = points.reduce((total, point) => total + point.x, 0) / n;
+  const my = points.reduce((total, point) => total + point.y, 0) / n;
+  let num = 0;
+  let den = 0;
+  points.forEach((point) => {
+    num += (point.x - mx) * (point.y - my);
+    den += (point.x - mx) ** 2;
+  });
+  if (!den) return null;
+  const slope = num / den;
+  return { slope, intercept: my - slope * mx };
+}
+
+function axisTicks(min, max, count) {
+  const span = max - min || 1;
+  return Array.from({ length: count }, (_, i) => min + (span * i) / (count - 1));
+}
+
+function tickLabel(value) {
+  if (Math.abs(value) >= 100000) return `${(value / 100000).toFixed(1)}L`;
+  if (Math.abs(value) >= 1000) return `${Math.round(value / 1000)}k`;
+  return Number.isInteger(value) ? String(value) : value.toFixed(1);
+}
+
+function scatterChart(points, xLabel, yLabel) {
+  const width = 640, height = 300, left = 62, right = 16, top = 16, bottom = 46;
+  if (!points.length) return `<div class="empty">No points for these slicers.</div>`;
+  const xs = points.map((point) => point.x);
+  const ys = points.map((point) => point.y);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const minY = Math.min(0, ...ys);
+  const maxY = Math.max(...ys, 1);
+  const spanX = maxX - minX || 1;
+  const spanY = maxY - minY || 1;
+  const x = (value) => left + ((value - minX) / spanX) * (width - left - right);
+  const y = (value) => height - bottom - ((value - minY) / spanY) * (height - top - bottom);
+  const dots = points.map((point) =>
+    `<circle cx="${x(point.x).toFixed(1)}" cy="${y(point.y).toFixed(1)}" r="3.2" fill="${point.color}" fill-opacity="0.55"><title>${esc(point.label)}</title></circle>`
+  ).join("");
+  const fit = fitLine(points);
+  let trend = "";
+  if (fit) {
+    const y1 = fit.intercept + fit.slope * minX;
+    const y2 = fit.intercept + fit.slope * maxX;
+    trend = `<line x1="${x(minX)}" y1="${y(y1)}" x2="${x(maxX)}" y2="${y(y2)}" stroke="#14142B" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  }
+  const xTicks = axisTicks(minX, maxX, 4).map((value) =>
+    `<text x="${x(value).toFixed(1)}" y="${height - 26}" text-anchor="middle" font-size="10" fill="#5C6178">${esc(tickLabel(value))}</text>`
+  ).join("");
+  const yTicks = axisTicks(minY, maxY, 4).map((value) =>
+    `<text x="${left - 6}" y="${(y(value) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#5C6178">${esc(tickLabel(value))}</text>`
+  ).join("");
+  return `<svg class="chart tall" viewBox="0 0 ${width} ${height}" role="img">
+    <line x1="${left}" y1="${top}" x2="${left}" y2="${height - bottom}" stroke="#E2E6F0"/>
+    <line x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}" stroke="#E2E6F0"/>
+    ${dots}${trend}${xTicks}${yTicks}
+    <text x="${(left + width - right) / 2}" y="${height - 8}" text-anchor="middle" font-size="11" fill="#5C6178">${esc(xLabel)}</text>
+    <text x="16" y="${height / 2}" text-anchor="middle" font-size="11" fill="#5C6178" transform="rotate(-90 16 ${height / 2})">${esc(yLabel)}</text>
+  </svg>`;
+}
+
+function groupedBar(groups, series) {
+  const width = 640, height = 240, pad = 32;
+  const max = Math.max(...groups.flatMap((group) => group.values), 1);
+  const groupW = groups.length ? (width - pad * 2) / groups.length : 0;
+  const barW = Math.max(6, (groupW - 16) / Math.max(series.length, 1));
+  const bars = groups.map((group, i) => group.values.map((value, j) => {
+    const h = ((height - pad * 2) * value) / max;
+    const x = pad + i * groupW + 8 + j * barW;
+    const y = height - pad - h;
+    return `<rect x="${x}" y="${y}" width="${Math.max(barW - 3, 4)}" height="${h}" fill="${series[j].color}" rx="2"/>`;
+  }).join("") + `<text x="${pad + i * groupW + groupW / 2}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#5C6178">${esc(group.label)}</text>`).join("");
+  return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img">${bars}</svg>
+    <div class="legend">${series.map((item) => `<span><i class="swatch" style="background:${item.color}"></i>${esc(item.name)}</span>`).join("")}</div>`;
+}
+
+function stackedBar(groups, series) {
+  const width = 640, height = 240, pad = 32;
+  const totals = groups.map((group) => group.values.reduce((total, value) => total + value, 0));
+  const max = Math.max(...totals, 1);
+  const gap = 12;
+  const barW = groups.length ? (width - pad * 2 - gap * (groups.length - 1)) / groups.length : 0;
+  const bars = groups.map((group, i) => {
+    let y = height - pad;
+    const x = pad + i * (barW + gap);
+    const parts = group.values.map((value, j) => {
+      const h = ((height - pad * 2) * value) / max;
+      y -= h;
+      return `<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${series[j].color}"/>`;
+    }).join("");
+    return `${parts}<text x="${x + barW / 2}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#5C6178">${esc(group.label)}</text>`;
+  }).join("");
+  return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img">${bars}</svg>
+    <div class="legend">${series.map((item) => `<span><i class="swatch" style="background:${item.color}"></i>${esc(item.name)}</span>`).join("")}</div>`;
+}
+
+function heatTable(rowLabels, colLabels, cell) {
+  const head = `<tr><th></th>${colLabels.map((label) => `<th>${esc(label)}</th>`).join("")}</tr>`;
+  const body = rowLabels.map((rowLabel, r) => `<tr><td class="rowlab">${esc(rowLabel)}</td>${colLabels.map((colLabel, c) => {
+    const item = cell(r, c);
+    return `<td><span class="cell" style="background:${item.bg};color:${item.fg}">${esc(item.text)}</span></td>`;
+  }).join("")}</tr>`).join("");
+  return `<div class="heat-wrap"><table class="heat"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+
+function rateColor(value, goodHigh) {
+  const t = Math.max(0, Math.min(1, value / 100));
+  const score = goodHigh ? t : 1 - Math.min(1, value / 20);
+  const r = Math.round(196 - score * 150);
+  const g = Math.round(70 + score * 90);
+  const b = Math.round(80 + score * 40);
+  return `rgb(${r},${g},${b})`;
+}
+
+function corrColor(value) {
+  if (value === null) return { bg: "#eef1f6", fg: "#5C6178" };
+  const t = Math.max(-1, Math.min(1, value));
+  if (t >= 0) return { bg: `rgba(15,95,220,${0.15 + t * 0.75})`, fg: t > 0.55 ? "#fff" : "#1B1B2F" };
+  return { bg: `rgba(196,61,75,${0.15 + Math.abs(t) * 0.75})`, fg: t < -0.55 ? "#fff" : "#1B1B2F" };
+}
+
+function bubbleChart(points) {
+  const width = 640, height = 300, left = 48, right = 18, top = 16, bottom = 40;
+  if (!points.length) return `<div class="empty">No vendor points for these slicers.</div>`;
+  const minX = Math.min(...points.map((point) => point.x), 70);
+  const maxX = Math.max(...points.map((point) => point.x), 100);
+  const minY = Math.min(...points.map((point) => point.y), 70);
+  const maxY = Math.max(...points.map((point) => point.y), 100);
+  const maxR = Math.max(...points.map((point) => point.size), 1);
+  const x = (value) => left + ((value - minX) / ((maxX - minX) || 1)) * (width - left - right);
+  const y = (value) => height - bottom - ((value - minY) / ((maxY - minY) || 1)) * (height - top - bottom);
+  const dots = points.map((point) => {
+    const r = 6 + 16 * Math.sqrt(point.size / maxR);
+    return `<circle cx="${x(point.x).toFixed(1)}" cy="${y(point.y).toFixed(1)}" r="${r.toFixed(1)}" fill="${point.color}" fill-opacity="0.72"><title>${esc(point.label)}</title></circle>`;
+  }).join("");
+  const xTicks = axisTicks(minX, maxX, 4).map((value) =>
+    `<text x="${x(value).toFixed(1)}" y="${height - 26}" text-anchor="middle" font-size="10" fill="#5C6178">${value.toFixed(0)}</text>`
+  ).join("");
+  const yTicks = axisTicks(minY, maxY, 4).map((value) =>
+    `<text x="${left - 6}" y="${(y(value) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#5C6178">${value.toFixed(0)}</text>`
+  ).join("");
+  return `<svg class="chart tall" viewBox="0 0 ${width} ${height}" role="img">
+    <line x1="${left}" y1="${top}" x2="${left}" y2="${height - bottom}" stroke="#E2E6F0"/>
+    <line x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}" stroke="#E2E6F0"/>
+    ${dots}${xTicks}${yTicks}
+    <text x="${(left + width - right) / 2}" y="${height - 8}" text-anchor="middle" font-size="11" fill="#5C6178">Confirmation SLA %</text>
+    <text x="16" y="${height / 2}" text-anchor="middle" font-size="11" fill="#5C6178" transform="rotate(-90 16 ${height / 2})">OTIF %</text>
+  </svg>`;
+}
+
+function radarChart(axes, series) {
+  const size = 280, cx = 140, cy = 140, radius = 92;
+  const angle = (i) => -Math.PI / 2 + (i * Math.PI * 2) / axes.length;
+  const point = (i, value) => {
+    const r = radius * Math.max(0, Math.min(1, value / 100));
+    return [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
+  };
+  const rings = [0.25, 0.5, 0.75, 1].map((level) => {
+    const d = axes.map((_, i) => {
+      const [px, py] = point(i, level * 100);
+      return `${i ? "L" : "M"}${px},${py}`;
+    }).join(" ") + " Z";
+    return `<path d="${d}" fill="none" stroke="#E2E6F0"/>`;
+  }).join("");
+  const spokes = axes.map((label, i) => {
+    const [px, py] = point(i, 100);
+    const lx = cx + (radius + 18) * Math.cos(angle(i));
+    const ly = cy + (radius + 18) * Math.sin(angle(i));
+    return `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#E2E6F0"/>
+      <text x="${lx}" y="${ly}" text-anchor="middle" font-size="10" fill="#5C6178">${esc(label)}</text>`;
+  }).join("");
+  const shapes = series.map((item) => {
+    const d = item.values.map((value, i) => {
+      const [px, py] = point(i, value);
+      return `${i ? "L" : "M"}${px},${py}`;
+    }).join(" ") + " Z";
+    return `<path d="${d}" fill="${item.color}" fill-opacity="0.18" stroke="${item.color}" stroke-width="2"/>`;
+  }).join("");
+  return `<svg class="chart tall" viewBox="0 0 ${size} ${size}" role="img">${rings}${spokes}${shapes}</svg>
+    <div class="legend">${series.map((item) => `<span><i class="swatch" style="background:${item.color}"></i>${esc(item.name)}</span>`).join("")}</div>`;
+}
+
+function sparkline(values, color) {
+  const width = 160, height = 88, pad = 8;
+  if (!values.length) return "";
+  const max = Math.max(...values, 1);
+  const min = Math.min(...values, 0);
+  const span = max - min || 1;
+  const x = (i) => pad + (i * (width - pad * 2)) / Math.max(values.length - 1, 1);
+  const y = (v) => height - pad - ((v - min) / span) * (height - pad * 2);
+  const d = values.map((value, i) => `${i ? "L" : "M"}${x(i)},${y(value)}`).join(" ");
+  return `<svg viewBox="0 0 ${width} ${height}" role="img"><path d="${d}" fill="none" stroke="${color}" stroke-width="2"/></svg>`;
+}
+
+function categoryColor(category) {
+  return category === "Technology" ? "#0F5FDC" : "#5F1EBE";
+}
+
+function renderBivariate() {
+  const po = filteredPo().filter((row) => row.po_to_gr_days != null && row.pr_to_po_days != null);
+  if (!po.length) return `<div class="card empty">No purchase-order lines match these slicers.</div>`;
+  const valueLead = pearson(po, "net_value", "po_to_gr_days");
+  const cycleReceipt = pearson(po, "pr_to_po_days", "po_to_gr_days");
+  const plants = DATA.plants.filter((plant) => state.plant === "all" || plant.werks === state.plant);
+  const months = [...new Set(DATA.po_lines.map((row) => row.year_month))].sort()
+    .filter((month) => state.month === "all" || month === state.month);
+  const scoped = DATA.po_lines.filter((row) =>
+    (state.plant === "all" || row.werks === state.plant) &&
+    (state.category === "all" || row.category === state.category)
+  );
+  return `
+    <section class="kpis">
+      ${kpiCard("Lines in the comparison", num(po.length), "Received lines with both cycle times", null)}
+      ${kpiCard("Value and lead time", valueLead === null ? "—" : valueLead.toFixed(2), corrText(valueLead), null)}
+      ${kpiCard("PR-PO and PO-GR", cycleReceipt === null ? "—" : cycleReceipt.toFixed(2), corrText(cycleReceipt), null)}
+      ${kpiCard("Average PO to GR", `${avg(po, "po_to_gr_days").toFixed(1)} days`, "Across the current slicers", null)}
+    </section>
+    <section class="grid">
+      <article class="card"><h2>PO value and goods-receipt lead time</h2>
+        ${scatterChart(po.map((row) => ({
+          x: row.net_value,
+          y: row.po_to_gr_days,
+          color: categoryColor(row.category),
+          label: `${row.maktx} · ${row.city} · ${inr(row.net_value)} · ${row.po_to_gr_days} days`
+        })), "PO line value, INR", "PO to GR, days")}
+        <div class="legend"><span><i class="swatch" style="background:#0F5FDC"></i>Technology</span><span><i class="swatch" style="background:#5F1EBE"></i>Business Services</span><span>Dashed line is the fitted trend</span></div>
+        <p class="note">Each point is one received PO line. The correlation is a sample association, not a cause.</p>
+      </article>
+      <article class="card"><h2>Requisition cycle and receipt cycle</h2>
+        ${scatterChart(po.map((row) => ({
+          x: row.pr_to_po_days,
+          y: row.po_to_gr_days,
+          color: row.otif_flag ? "#0E7C66" : "#C43D4B",
+          label: `${row.ebeln} · PR to PO ${row.pr_to_po_days} days · PO to GR ${row.po_to_gr_days} days`
+        })), "PR to PO, days", "PO to GR, days")}
+        <div class="legend"><span><i class="swatch" style="background:#0E7C66"></i>OTIF</span><span><i class="swatch" style="background:#C43D4B"></i>Missed OTIF</span></div>
+      </article>
+    </section>
+    <article class="card" style="margin-bottom:12px"><h2>Confirmation SLA and OTIF by plant</h2>
+      ${groupedBar(plants.map((plant) => {
+        const rows = filteredPo().filter((row) => row.werks === plant.werks);
+        return { label: plant.city, values: [100 * avg(rows, "confirmation_sla_flag"), 100 * avg(rows, "otif_flag")] };
+      }), [{ name: "Confirmation SLA", color: "#0F5FDC" }, { name: "OTIF", color: "#5F1EBE" }])}
+    </article>
+    <article class="card"><h2>OTIF by plant and month</h2>
+      ${heatTable(plants.map((plant) => plant.city), months.map((month) => month.slice(2)), (r, c) => {
+        const rows = scoped.filter((row) => row.werks === plants[r].werks && row.year_month === months[c]);
+        if (!rows.length) return { text: "—", bg: "#eef1f6", fg: "#5C6178" };
+        const value = 100 * avg(rows, "otif_flag");
+        return { text: value.toFixed(0), bg: rateColor(value, true), fg: "#fff" };
+      })}
+      <p class="note">Cell values are OTIF percent. Greener cells are higher OTIF. Scroll sideways on a narrow screen.</p>
+    </article>`;
+}
+
+function renderMultivariate() {
+  const po = filteredPo();
+  const inv = filteredInv();
+  const ex = filteredEx();
+  if (!po.length && !inv.length) return `<div class="card empty">No rows match these slicers.</div>`;
+  const measures = [
+    ["Value", "net_value"],
+    ["Qty", "menge"],
+    ["PR-PO", "pr_to_po_days"],
+    ["PO-GR", "po_to_gr_days"],
+    ["Late", "days_late"],
+    ["SLA", "confirmation_sla_flag"],
+    ["OTIF", "otif_flag"]
+  ];
+  const plants = DATA.plants.filter((plant) => state.plant === "all" || plant.werks === state.plant);
+  const families = ["Delivery", "Procurement", "Reconciliation", "Inventory", "Master data"];
+  const familyColors = ["#0F5FDC", "#5F1EBE", "#C43D4B", "#B86E00", "#0E7C66"];
+  const months = [...new Set(DATA.po_lines.map((row) => row.year_month))].sort();
+  const vendors = DATA.vendors.map((vendor) => {
+    const rows = po.filter((row) => row.lifnr === vendor.lifnr);
+    return { vendor, rows };
+  }).filter((item) => item.rows.length);
+  const categorySeries = ["Technology", "Business Services"].map((category) => {
+    const rows = po.filter((row) => row.category === category);
+    const stock = inv.filter((row) => row.category === category);
+    return {
+      name: category,
+      color: categoryColor(category),
+      values: [
+        rows.length ? 100 * avg(rows, "confirmation_sla_flag") : 0,
+        rows.length ? 100 * avg(rows, "otif_flag") : 0,
+        rows.length ? 100 * avg(rows, "gr_flag") : 0,
+        rows.length ? 100 - 100 * avg(rows, "gr_ir_mismatch_flag") : 0,
+        stock.length ? 100 - 100 * avg(stock, "stockout_flag") : 0
+      ]
+    };
+  }).filter((item) => item.values.some((value) => value > 0));
+  return `
+    <section class="kpis">
+      ${kpiCard("Measures compared", "7", "Value, quantity, two cycle times, lateness, SLA, OTIF", null)}
+      ${kpiCard("Plants in the scorecard", num(plants.length), "Same slicers as the other pages", null)}
+      ${kpiCard("Vendors plotted", num(vendors.length), "Bubble size is PO value", null)}
+      ${kpiCard("Open exceptions", num(ex.filter((row) => row.status === "Open").length), "Stacked by plant and family", null)}
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Correlation matrix</h2>
+        ${heatTable(measures.map((item) => item[0]), measures.map((item) => item[0]), (r, c) => {
+          const value = r === c ? 1 : pearson(po, measures[r][1], measures[c][1]);
+          const tone = corrColor(value);
+          return { text: value === null ? "—" : value.toFixed(2), bg: tone.bg, fg: tone.fg };
+        })}
+        <p class="note">Blue is a positive association. Red is a negative association. The diagonal is 1.</p>
+      </article>
+      <article class="card"><h2>Buying category profile</h2>
+        ${radarChart(["SLA", "OTIF", "GR", "GR/IR clear", "Stock held"], categorySeries)}
+        <p class="note">Each spoke is scaled to 100. GR/IR clear and stock held are the complement of the mismatch rate and the stock-out rate.</p>
+      </article>
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Plant scorecard</h2>
+        ${heatTable(plants.map((plant) => plant.city), ["SLA", "OTIF", "GR", "Stock-out", "Slow"], (r, c) => {
+          const rows = po.filter((row) => row.werks === plants[r].werks);
+          const stock = inv.filter((row) => row.werks === plants[r].werks);
+          const specs = [
+            [rows.length ? 100 * avg(rows, "confirmation_sla_flag") : null, true],
+            [rows.length ? 100 * avg(rows, "otif_flag") : null, true],
+            [rows.length ? 100 * avg(rows, "gr_flag") : null, true],
+            [stock.length ? 100 * avg(stock, "stockout_flag") : null, false],
+            [stock.length ? 100 * avg(stock, "slow_mover_flag") : null, false]
+          ];
+          const [value, goodHigh] = specs[c];
+          if (value === null) return { text: "—", bg: "#eef1f6", fg: "#5C6178" };
+          return { text: value.toFixed(1), bg: rateColor(value, goodHigh), fg: "#fff" };
+        })}
+        <p class="note">SLA, OTIF, and GR are better when higher. Stock-out and slow-mover rates are better when lower. Stock figures are the current plant stock, matching the Inventory page.</p>
+      </article>
+      <article class="card"><h2>Exceptions by plant and family</h2>
+        ${stackedBar(plants.map((plant) => ({
+          label: plant.city,
+          values: families.map((family) => ex.filter((row) => row.werks === plant.werks && row.family === family).length)
+        })), families.map((name, i) => ({ name, color: familyColors[i] })))}
+      </article>
+    </section>
+    <section class="grid">
+      <article class="card"><h2>Vendor SLA, OTIF, and PO value</h2>
+        ${bubbleChart(vendors.map((item) => ({
+          x: 100 * avg(item.rows, "confirmation_sla_flag"),
+          y: 100 * avg(item.rows, "otif_flag"),
+          size: sum(item.rows, "net_value"),
+          color: categoryColor(item.vendor.category),
+          short: item.vendor.name1.split(" ")[0],
+          label: `${item.vendor.name1} · SLA ${pct(100 * avg(item.rows, "confirmation_sla_flag"))} · OTIF ${pct(100 * avg(item.rows, "otif_flag"))} · ${inr(sum(item.rows, "net_value"))}`
+        })))}
+        <div class="legend"><span><i class="swatch" style="background:#0F5FDC"></i>Technology</span><span><i class="swatch" style="background:#5F1EBE"></i>Business Services</span></div>
+        <p class="note">Bubble size is PO value. Hover a bubble for the vendor name, SLA, OTIF, and value.</p>
+        ${table(["Vendor", "SLA", "OTIF", "Value"], vendors.slice().sort((a, b) => avg(a.rows, "otif_flag") - avg(b.rows, "otif_flag")).map((item) =>
+          `<tr><td>${esc(item.vendor.name1)}</td><td>${pct(100 * avg(item.rows, "confirmation_sla_flag"))}</td><td>${pct(100 * avg(item.rows, "otif_flag"))}</td><td>${inr(sum(item.rows, "net_value"))}</td></tr>`
+        ).join(""), "No vendors in this selection.")}
+      </article>
+      <article class="card"><h2>OTIF by plant across the year</h2>
+        <div class="mini-grid">${plants.map((plant) => {
+          const values = months.map((month) => {
+            const rows = DATA.po_lines.filter((row) =>
+              row.werks === plant.werks &&
+              row.year_month === month &&
+              (state.category === "all" || row.category === state.category)
+            );
+            return rows.length ? 100 * avg(rows, "otif_flag") : 0;
+          });
+          const current = po.filter((row) => row.werks === plant.werks);
+          return `<div class="mini"><strong>${esc(plant.city)}</strong><span>${current.length ? pct(100 * avg(current, "otif_flag")) : "—"} OTIF</span>${sparkline(values, "#0F5FDC")}</div>`;
+        }).join("")}</div>
+        <p class="note">Each small line is April 2025 to March 2026. The figure above the line follows the month slicer.</p>
+      </article>
+    </section>`;
+}
+
 function renderDictionary() {
   return `<article class="card"><h2>KPI dictionary</h2>
     <p class="note">Sample operating targets for this portfolio model. They are not published HCLTech SLAs. Definitions match <code>sql/002_views.sql</code>.</p>
@@ -553,6 +987,8 @@ const RENDER = {
   mm: renderMm,
   exceptions: renderExceptions,
   vendors: renderVendors,
+  bivariate: renderBivariate,
+  multivariate: renderMultivariate,
   dictionary: renderDictionary
 };
 
