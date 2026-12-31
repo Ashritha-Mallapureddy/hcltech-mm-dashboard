@@ -84,6 +84,21 @@
   .mini strong { display: block; font-size: 12px; margin-bottom: 2px; }
   .mini span { color: var(--muted); font-size: 11px; }
   .mini svg { width: 100%; height: 88px; display: block; margin-top: 4px; }
+  .signal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .signal { background: #fff; border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(20,20,43,.05); border-left: 4px solid var(--blue); }
+  .signal.miss { border-left-color: var(--bad); }
+  .signal.ok { border-left-color: var(--good); }
+  .signal small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .signal strong { display: block; margin-top: 4px; font-size: 16px; }
+  .signal span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .target-row { display: grid; grid-template-columns: 150px 1fr 64px; gap: 8px; align-items: center; margin: 8px 0; font-size: 12px; }
+  .track { position: relative; height: 10px; background: #eef1f6; border-radius: 999px; }
+  .track i { display: block; height: 10px; border-radius: 999px; }
+  .track b { position: absolute; top: -3px; width: 2px; height: 16px; background: #14142B; }
+  @media (max-width: 980px) {
+    .signal-grid { grid-template-columns: 1fr; }
+    .target-row { grid-template-columns: 1fr; }
+  }
   @media (max-width: 980px) {
     .app { grid-template-columns: 1fr; }
     nav { position: static; height: auto; }
@@ -140,7 +155,7 @@ const PAGES = [
   ["dictionary", "KPI dictionary"]
 ];
 const SUBS = {
-  overview: "Inventory, procurement, and delivery KPIs against the sample operating targets.",
+  overview: "Front-page control view: target position, monthly delivery, plant risk, and the items that need a review.",
   inventory: "Stock value, stock-outs, reorder breaches, and slow movers from MARD and MARC.",
   procurement: "Purchase orders, confirmation SLA, PR to PO cycle time, and open-order aging.",
   delivery: "Goods-receipt OTIF, late receipts, and GR/IR mismatches.",
@@ -305,6 +320,33 @@ function monthSeries(po) {
   });
 }
 
+function targetBars(rows) {
+  return rows.map((row) => {
+    const width = Math.max(0, Math.min(100, row.value));
+    const mark = Math.max(0, Math.min(100, row.target));
+    const color = row.ok ? "#0E7C66" : "#C43D4B";
+    return `<div class="target-row"><span>${esc(row.label)}</span><div class="track"><i style="width:${width}%;background:${color}"></i><b style="left:${mark}%"></b></div><strong>${pct(row.value)}</strong></div>`;
+  }).join("");
+}
+
+function comboChart(labels, bars, line) {
+  const width = 640, height = 240, pad = 36;
+  const maxBar = Math.max(...bars, 1);
+  const gap = 8;
+  const barW = labels.length ? (width - pad * 2 - gap * (labels.length - 1)) / labels.length : 0;
+  const x = (i) => pad + i * (barW + gap) + barW / 2;
+  const yLine = (v) => height - pad - (Math.max(0, Math.min(100, v)) / 100) * (height - pad * 2);
+  const rects = bars.map((value, i) => {
+    const h = ((height - pad * 2) * value) / maxBar;
+    return `<rect x="${pad + i * (barW + gap)}" y="${height - pad - h}" width="${barW}" height="${h}" fill="#3C91FF" rx="2"/>`;
+  }).join("");
+  const path = line.map((value, i) => `${i ? "L" : "M"}${x(i)},${yLine(value)}`).join(" ");
+  const dots = line.map((value, i) => `<circle cx="${x(i)}" cy="${yLine(value)}" r="3" fill="#5F1EBE"/>`).join("");
+  const ticks = labels.map((label, i) => `<text x="${x(i)}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#5C6178">${esc(label.slice(2))}</text>`).join("");
+  return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img">${rects}<path d="${path}" fill="none" stroke="#5F1EBE" stroke-width="2.2"/>${dots}${ticks}</svg>
+    <div class="legend"><span><i class="swatch" style="background:#3C91FF"></i>PO value</span><span><i class="swatch" style="background:#5F1EBE"></i>OTIF %</span></div>`;
+}
+
 function renderOverview() {
   const po = filteredPo();
   const inv = filteredInv();
@@ -327,6 +369,33 @@ function renderOverview() {
     }));
   const tech = sum(po.filter((row) => row.category === "Technology"), "net_value");
   const biz = sum(po.filter((row) => row.category === "Business Services"), "net_value");
+  const plants = DATA.plants.filter((plant) => state.plant === "all" || plant.werks === state.plant);
+  const plantRisk = plants.map((plant) => {
+    const rows = po.filter((row) => row.werks === plant.werks);
+    const stock = inv.filter((row) => row.werks === plant.werks);
+    return {
+      plant,
+      otif: rows.length ? 100 * avg(rows, "otif_flag") : null,
+      sla: rows.length ? 100 * avg(rows, "confirmation_sla_flag") : null,
+      stockout: stock.length ? 100 * avg(stock, "stockout_flag") : null,
+      slow: stock.length ? sum(stock, "slow_mover_flag") : null,
+      open: filteredEx().filter((row) => row.werks === plant.werks && row.status === "Open").length
+    };
+  });
+  const weakest = plantRisk.filter((row) => row.otif !== null).sort((a, b) => a.otif - b.otif)[0];
+  const stockPlant = plantRisk.filter((row) => row.stockout !== null).sort((a, b) => b.stockout - a.stockout)[0];
+  const misses = [
+    sla < targetOf("confirmation_sla") ? "Confirmation SLA" : null,
+    otif < targetOf("otif") ? "OTIF" : null,
+    gr < targetOf("gr_complete") ? "GR completion" : null,
+    stockout > targetOf("stockout") ? "Stock-out rate" : null,
+    slow > targetOf("slow_mover") ? "Slow movers" : null,
+    master < targetOf("master_complete") ? "Master completeness" : null
+  ].filter(Boolean);
+  const vendorRows = DATA.vendors.map((vendor) => {
+    const rows = po.filter((row) => row.lifnr === vendor.lifnr);
+    return { vendor, rows, otif: rows.length ? 100 * avg(rows, "otif_flag") : null };
+  }).filter((item) => item.otif !== null).sort((a, b) => a.otif - b.otif);
   return `
     <section class="kpis">
       ${kpiCard("Stock value", inr(sum(inv, "stock_value")), `${num(inv.length)} SKU locations`, null)}
@@ -337,6 +406,27 @@ function renderOverview() {
       ${kpiCard("Slow movers", pct(slow), `Target below ${targetOf("slow_mover")}%`, slow <= targetOf("slow_mover"))}
       ${kpiCard("Master completeness", pct(master), `Target ${targetOf("master_complete")}%`, master >= targetOf("master_complete"))}
       ${kpiCard("Open exceptions", num(filteredEx().filter((row) => row.status === "Open").length), "Queue for the weekly MIS", null)}
+    </section>
+    <section class="signal-grid">
+      <article class="signal ${misses.length ? "miss" : "ok"}"><small>Target position</small><strong>${misses.length ? `${misses.length} KPI${misses.length === 1 ? "" : "s"} below target` : "All tracked KPIs meet target"}</strong><span>${misses.length ? esc(misses.join(", ")) : "Current slicers are inside the sample operating targets."}</span></article>
+      <article class="signal ${weakest && weakest.otif < targetOf("otif") ? "miss" : "ok"}"><small>Delivery watch</small><strong>${weakest ? `${esc(weakest.plant.city)} · ${pct(weakest.otif)} OTIF` : "No delivery rows"}</strong><span>${weakest ? `Lowest OTIF plant in this selection. Target ${targetOf("otif")}%.` : "Choose a wider slicer."}</span></article>
+      <article class="signal ${stockPlant && stockPlant.stockout > targetOf("stockout") ? "miss" : "ok"}"><small>Inventory watch</small><strong>${stockPlant ? `${esc(stockPlant.plant.city)} · ${pct(stockPlant.stockout)} stock-out` : "No stock rows"}</strong><span>${stockPlant ? `${num(stockPlant.slow)} slow-mover location${stockPlant.slow === 1 ? "" : "s"} at this plant. Sample stock-out target is below ${targetOf("stockout")}%.` : "Choose a wider slicer."}</span></article>
+    </section>
+    <section class="grid">
+      <article class="card"><h2>KPI position against target</h2>
+        ${targetBars([
+          { label: "Confirmation SLA", value: sla, target: targetOf("confirmation_sla"), ok: sla >= targetOf("confirmation_sla") },
+          { label: "OTIF", value: otif, target: targetOf("otif"), ok: otif >= targetOf("otif") },
+          { label: "GR completion", value: gr, target: targetOf("gr_complete"), ok: gr >= targetOf("gr_complete") },
+          { label: "Stock held", value: 100 - stockout, target: 100 - targetOf("stockout"), ok: stockout <= targetOf("stockout") },
+          { label: "Master complete", value: master, target: targetOf("master_complete"), ok: master >= targetOf("master_complete") }
+        ])}
+        <p class="note">The bar is the current result. The dark mark is the sample target. Stock held is the share of SKU locations that are not stocked out.</p>
+      </article>
+      <article class="card"><h2>PO value and OTIF by month</h2>
+        ${comboChart(series.map((row) => row.month), series.map((row) => row.value), series.map((row) => row.otif))}
+        <p class="note">Bars are purchase-order value. The line is OTIF for the same months, using the plant and category slicers.</p>
+      </article>
     </section>
     <section class="grid">
       <article class="card"><h2>Confirmation SLA and OTIF by month</h2>${lineChart([
@@ -349,11 +439,32 @@ function renderOverview() {
       ])}</article>
     </section>
     <section class="grid">
-      <article class="card"><h2>Stock value by plant</h2>${barChart(plantBars, "#3C91FF")}</article>
-      <article class="card"><h2>What this page covers</h2>
-        <p class="note">This overview is the live KPI page a supply chain analyst would keep open: inventory value, procurement confirmation, delivery OTIF, master-data completeness, and the open exception count. Use the slicers to move from the India delivery network to one plant, one month, or one buying category.</p>
+      <article class="card"><h2>Plant control view</h2>
+        ${heatTable(plants.map((plant) => plant.city), ["SLA", "OTIF", "Stock-out", "Open"], (r, c) => {
+          const row = plantRisk[r];
+          const specs = [
+            [row.sla, true],
+            [row.otif, true],
+            [row.stockout, false],
+            [row.open, false]
+          ];
+          const [value, goodHigh] = specs[c];
+          if (value === null) return { text: "—", bg: "#eef1f6", fg: "#5C6178" };
+          if (c === 3) return { text: String(value), bg: value ? "#C43D4B" : "#0E7C66", fg: "#fff" };
+          return { text: value.toFixed(1), bg: rateColor(value, goodHigh), fg: "#fff" };
+        })}
+        <p class="note">SLA and OTIF follow the month slicer. Stock-out is current plant stock. Open is the open exception count.</p>
       </article>
-    </section>`;
+      <article class="card"><h2>Stock value by plant</h2>${barChart(plantBars, "#3C91FF")}</article>
+    </section>
+    <article class="card"><h2>What to review first</h2>
+      ${table(["Focus", "Where", "Figure", "Why it is on the front page"], [
+        weakest ? `<tr><td>Lowest plant OTIF</td><td>${esc(weakest.plant.city)}</td><td>${pct(weakest.otif)}</td><td>Delivery result against the ${targetOf("otif")}% sample target.</td></tr>` : "",
+        vendorRows[0] ? `<tr><td>Lowest vendor OTIF</td><td>${esc(vendorRows[0].vendor.name1)}</td><td>${pct(vendorRows[0].otif)}</td><td>Vendor follow-up for the current slicers.</td></tr>` : "",
+        stockPlant ? `<tr><td>Highest stock-out rate</td><td>${esc(stockPlant.plant.city)}</td><td>${pct(stockPlant.stockout)}</td><td>Plant stock at or below zero.</td></tr>` : "",
+        `<tr><td>Open exceptions</td><td>Current slicers</td><td>${num(filteredEx().filter((row) => row.status === "Open").length)}</td><td>Items still open for the weekly MIS.</td></tr>`
+      ].join(""), "No review items for these slicers.")}
+    </article>`;
 }
 
 function renderInventory() {
